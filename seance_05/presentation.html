@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Séance 5 — Le drop</title>
+  <link rel="stylesheet" href="../commun/style.css">
+  <script src="https://unpkg.com/@strudel/repl@1.3.0"></script>
+  <script src="../commun/strudel-kit.js"></script>
+  <script src="../commun/seance.js"></script>
+</head>
+<body>
+
+<div id="progress-bar">
+  <a href="../index.html" class="back-btn">← Plan</a>
+  <a class="progress-item" href="#sec-0">Intro</a>
+  <a class="progress-item" href="#sec-1">1. Les variables</a>
+  <a class="progress-item" href="#sec-2">2. La montée</a>
+  <a class="progress-item" href="#sec-3">3. Le silence</a>
+  <a class="progress-item" href="#sec-4">4. Arrange</a>
+  <a class="progress-item" href="#sec-5">Recette</a>
+  <a class="progress-item" href="#sec-6">Défis</a>
+  <a class="progress-item" href="#sec-7">Résumé</a>
+</div>
+
+<main>
+
+<div class="section" id="sec-0">
+  <h1>💥 Séance 5 — Le drop</h1>
+  <div class="card ">
+    <div class="label">Aujourd'hui</div>
+    <ul>
+      <li>Ranger ta musique dans des <strong>variables</strong></li>
+      <li>Construire une <strong>montée</strong></li>
+      <li>Couper le son <strong>juste avant</strong></li>
+      <li>Lancer un <strong>drop</strong></li>
+    </ul>
+  </div>
+  <p class="muet">⏱ Environ 45 minutes · 🎧 Avec des écouteurs, on entend mieux les sons graves</p>
+  <h3>🎯 Où on s'en va</h3>
+  <p>Ferme les yeux. Lève la main quand tu sens que ça s'en vient !</p>
+  <div class="strudel" data-id="s5-demo" data-nom="Exemple de la séance 5"><pre>
+setcpm(130/4)
+
+const beat = stack(
+  sound("bd*4"),
+  sound("- cp - cp"),
+  sound("[- hh]*4")
+)
+const basse = note("&lt;c2*8 ab1*8 eb2*8 bb1*8&gt;").sound("sawtooth").lpf(600)
+const melodie = n("&lt;[0 2 4 4 5 4 2 4] [0 2 4 4 5 4 2 0]&gt;").scale("c4:minor").sound("supersaw").lpf(3000).gain(0.4)
+
+const montee = stack(
+  sound("&lt;sd*4 sd*4 sd*8 [sd*8 -]&gt;").gain(0.5),
+  note("&lt;c2*8 ab1*8 eb2*8 bb1*8&gt;").sound("sawtooth").lpf(saw.range(200, 3000).slow(4))
+)
+const drop = stack(beat, basse, melodie)
+
+$: arrange(
+  [4, montee],
+  [8, drop]
+)
+  </pre></div>
+  <div class="plan" data-pour="s5-demo"></div>
+  <p class="duree muet"></p>
+  <div class="card papa">
+    <div class="label">🗣️ Explique à papa</div>
+    <ul>
+      <li>Comment savais-tu que le drop arrivait ?</li>
+      <li>Qu'est-ce qui se passe juste avant ?</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ═══════════ RANGER LA MUSIQUE DANS DES BOÎTES ═══════════ -->
+<div class="section" id="sec-1">
+  <div class="section-header"><div class="section-number">1</div><h2>Ranger la musique dans des boîtes</h2></div>
+  <p>Tu connais déjà ça en Python !</p>
+  <div class="strudel" data-id="s5-variables"><pre>
+const beat = stack(
+  sound("bd*4"),
+  sound("- cp - cp")
+)
+const basse = note("&lt;c2*8 ab1*8&gt;").sound("sawtooth").lpf(600)
+
+$: stack(beat, basse)
+  </pre></div>
+  <div class="defile"><table class="table">
+    <tr><th>En Python</th><th>Dans Strudel</th></tr>
+    <tr><td><code>vie = 3</code></td><td><code>const vie = 3</code></td></tr>
+    <tr><td>Une liste de choses</td><td><code>stack(beat, basse)</code> : tout joue ensemble</td></tr>
+  </table></div>
+  <div class="card ">
+    <div class="label">À retenir</div>
+    <ul>
+      <li><code>const</code> = crée une variable</li>
+      <li><code>stack(…)</code> = joue tout <strong>en même temps</strong></li>
+      <li>Une virgule entre chaque son, <strong>sauf après le dernier</strong></li>
+    </ul>
+  </div>
+  <div class="card papa">
+    <div class="label">🗣️ Explique à papa</div>
+    <ul>
+      <li>Pourquoi est-ce pratique de donner un nom à un morceau de musique ?</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ═══════════ LA MONTÉE ═══════════ -->
+<div class="section" id="sec-2">
+  <div class="section-header"><div class="section-number">2</div><h2>La montée</h2></div>
+  <div class="strudel" data-id="s5-montee"><pre>
+$: sound("&lt;sd*4 sd*4 sd*8 [sd*8 -]&gt;").gain(0.5)
+  </pre></div>
+  <div class="puces">
+    <button class="puce" data-cible="s5-montee" data-code="$: sound(&quot;&lt;sd*4 sd*4 sd*8 [sd*8 -]&gt;&quot;).gain(0.5)">1. Le roulement accélère</button>
+    <button class="puce" data-cible="s5-montee" data-code="$: note(&quot;&lt;c2*8 ab1*8 eb2*8 bb1*8&gt;&quot;).sound(&quot;sawtooth&quot;).lpf(saw.range(200, 3000).slow(4))">2. Le filtre s'ouvre</button>
+    <button class="puce" data-cible="s5-montee" data-code="$: sound(&quot;&lt;sd*4 sd*4 sd*8 [sd*8 -]&gt;&quot;).gain(0.5)
+$: note(&quot;&lt;c2*8 ab1*8 eb2*8 bb1*8&gt;&quot;).sound(&quot;sawtooth&quot;).lpf(saw.range(200, 3000).slow(4))">Les deux ensemble</button>
+  </div>
+  <div class="card analogy">
+    <div class="label">Analogie — la montagne russe</div>
+    <div class="lignes">
+      <span>🎢 <strong>La montée</strong> → clac, clac, clac…</span>
+      <span>🤫 <strong>En haut</strong> → une seconde de silence</span>
+      <span>💥 <strong>La descente</strong> → tout le monde crie !</span>
+    </div>
+  </div>
+  <div class="card ">
+    <div class="label">À retenir</div>
+    <ul>
+      <li><code>saw.range(200, 3000).slow(4)</code> monte pendant 4 cycles</li>
+      <li>La montée ne joue <strong>pas</strong> le kick : on le garde pour le drop</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ═══════════ LE PETIT SILENCE MAGIQUE ═══════════ -->
+<div class="section" id="sec-3">
+  <div class="section-header"><div class="section-number">3</div><h2>Le petit silence magique</h2></div>
+  <div class="strudel" data-id="s5-silence"><pre>
+setcpm(130/4)
+
+const beat = stack(
+  sound("bd*4"),
+  sound("- cp - cp"),
+  sound("[- hh]*4")
+)
+const basse = note("&lt;c2*8 ab1*8 eb2*8 bb1*8&gt;").sound("sawtooth").lpf(600)
+const melodie = n("&lt;[0 2 4 4 5 4 2 4] [0 2 4 4 5 4 2 0]&gt;").scale("c4:minor").sound("supersaw").lpf(3000).gain(0.4)
+
+const montee = stack(
+  sound("&lt;sd*4 sd*4 sd*8 [sd*8 -]&gt;").gain(0.5),
+  note("&lt;c2*8 ab1*8 eb2*8 bb1*8&gt;").sound("sawtooth").lpf(saw.range(200, 3000).slow(4))
+)
+const drop = stack(beat, basse, melodie)
+
+$: arrange(
+  [4, montee],
+  [8, drop]
+)
+  </pre></div>
+  <div class="puces">
+    <button class="puce" data-cible="s5-silence" data-code="setcpm(130/4)
+
+const beat = stack(
+  sound(&quot;bd*4&quot;),
+  sound(&quot;- cp - cp&quot;),
+  sound(&quot;[- hh]*4&quot;)
+)
+const basse = note(&quot;&lt;c2*8 ab1*8 eb2*8 bb1*8&gt;&quot;).sound(&quot;sawtooth&quot;).lpf(600)
+const melodie = n(&quot;&lt;[0 2 4 4 5 4 2 4] [0 2 4 4 5 4 2 0]&gt;&quot;).scale(&quot;c4:minor&quot;).sound(&quot;supersaw&quot;).lpf(3000).gain(0.4)
+
+const montee = stack(
+  sound(&quot;&lt;sd*4 sd*4 sd*8 [sd*8 -]&gt;&quot;).gain(0.5),
+  note(&quot;&lt;c2*8 ab1*8 eb2*8 bb1*8&gt;&quot;).sound(&quot;sawtooth&quot;).lpf(saw.range(200, 3000).slow(4))
+)
+const drop = stack(beat, basse, melodie)
+
+$: arrange(
+  [4, montee],
+  [8, drop]
+)">Avec le silence</button>
+    <button class="puce" data-cible="s5-silence" data-code="setcpm(130/4)
+
+const beat = stack(
+  sound(&quot;bd*4&quot;),
+  sound(&quot;- cp - cp&quot;),
+  sound(&quot;[- hh]*4&quot;)
+)
+const basse = note(&quot;&lt;c2*8 ab1*8 eb2*8 bb1*8&gt;&quot;).sound(&quot;sawtooth&quot;).lpf(600)
+const melodie = n(&quot;&lt;[0 2 4 4 5 4 2 4] [0 2 4 4 5 4 2 0]&gt;&quot;).scale(&quot;c4:minor&quot;).sound(&quot;supersaw&quot;).lpf(3000).gain(0.4)
+
+const montee = stack(
+  sound(&quot;&lt;sd*4 sd*4 sd*8 sd*16&gt;&quot;).gain(0.5),
+  note(&quot;&lt;c2*8 ab1*8 eb2*8 bb1*8&gt;&quot;).sound(&quot;sawtooth&quot;).lpf(saw.range(200, 3000).slow(4))
+)
+const drop = stack(beat, basse, melodie)
+
+$: arrange(
+  [4, montee],
+  [8, drop]
+)">Sans le silence</button>
+  </div>
+  <div class="card ">
+    <div class="label">À retenir</div>
+    <ul>
+      <li><code>[sd*8 -]</code> = un roulement, puis <strong>rien</strong></li>
+      <li>Le silence rend le drop <strong>plus fort</strong></li>
+    </ul>
+  </div>
+  <div class="quiz" data-bonne="1" data-indice1="Pense à la montagne russe." data-indice2="On remarque un gros son quand il arrive après un petit." data-pourquoi="Le contraste fait la force : calme avant, énorme après.">
+    <h4>🤔 Comment rendre un drop plus puissant ?</h4>
+    <div class="options">
+      <button type="button">Tout jouer fort depuis le début</button>
+      <button type="button">Enlever des sons juste avant</button>
+      <button type="button">Répéter le drop 10 fois</button>
+    </div>
+    <div class="retour" role="status"></div>
+  </div>
+</div>
+
+<!-- ═══════════ METTRE LES PARTIES EN ORDRE ═══════════ -->
+<div class="section" id="sec-4">
+  <div class="section-header"><div class="section-number">4</div><h2>Mettre les parties en ordre</h2></div>
+  <div class="strudel" data-id="s5-arrange"><pre>
+setcpm(130/4)
+
+const beat = stack(
+  sound("bd*4"),
+  sound("- cp - cp"),
+  sound("[- hh]*4")
+)
+const basse = note("&lt;c2*8 ab1*8 eb2*8 bb1*8&gt;").sound("sawtooth").lpf(600)
+const melodie = n("&lt;[0 2 4 4 5 4 2 4] [0 2 4 4 5 4 2 0]&gt;").scale("c4:minor").sound("supersaw").lpf(3000).gain(0.4)
+
+const drop = stack(beat, basse, melodie)
+
+$: arrange(
+  [4, basse],
+  [8, drop],
+  [4, melodie]
+)
+  </pre></div>
+  <div class="plan" data-pour="s5-arrange"></div>
+  <p class="duree muet"></p>
+  <div class="card ">
+    <div class="label">À retenir</div>
+    <ul>
+      <li><code>[4, basse]</code> = joue <code>basse</code> pendant <strong>4 cycles</strong></li>
+      <li><code>arrange(…)</code> = une partie <strong>après</strong> l'autre</li>
+      <li>Les chansons aiment les nombres <strong>4</strong> et <strong>8</strong></li>
+    </ul>
+  </div>
+  <div class="quiz" data-bonne="0" data-indice1="Un « stack », c&#x27;est une pile." data-indice2="Dans une pile, tout est au même endroit, en même temps." data-pourquoi="stack empile les sons, arrange les met en file.">
+    <h4>🤔 Quelle est la différence ?</h4>
+    <div class="options">
+      <button type="button">stack = ensemble, arrange = une après l'autre</button>
+      <button type="button">stack = une après l'autre, arrange = ensemble</button>
+      <button type="button">C'est pareil</button>
+    </div>
+    <div class="retour" role="status"></div>
+  </div>
+</div>
+
+<!-- ═══════════ LA RECETTE DU DROP ═══════════ -->
+<div class="section" id="sec-5">
+  <div class="section-header"><div class="section-number">🍳</div><h2>La recette du drop</h2></div>
+  <div class="card recette">
+    <div class="label">🍳 Recette 5 — le drop</div>
+    <ol>
+      <li><strong>Calme</strong> : enlève le kick</li>
+      <li><strong>Monte</strong> : roulement plus vite, filtre qui s'ouvre</li>
+      <li><strong>Coupe</strong> : un petit silence</li>
+      <li><strong>Lance tout</strong> : beat, basse et mélodie</li>
+    </ol>
+  </div>
+  <div class="card detective">
+    <div class="label">🕵️ Détective — 3 minutes</div>
+    <p style="margin-bottom:12px">Ta chanson : <input class="champ" data-garde="chanson-detective" placeholder="Nom de ta chanson" aria-label="Nom de ta chanson"></p>
+    <ul>
+      <li>Trouve le drop. À quelle seconde arrive-t-il ?</li>
+      <li>Quel son disparaît juste avant ?</li>
+      <li>Que fait le niveau du jeu à ce moment-là ?</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ═══════════ À TOI DE JOUER ! ═══════════ -->
+<div class="section" id="sec-6">
+  <div class="section-header"><div class="section-number">🎮</div><h2>À toi de jouer !</h2></div>
+  <h3>🧩 Défi 1 — Prépare le drop</h3>
+  <div class="strudel" data-id="s5-defi1" data-nom="Mon drop du défi 1"><pre>
+setcpm(130/4)
+
+const beat = stack(
+  sound("bd*4"),
+  sound("- cp - cp"),
+  sound("[- hh]*4")
+)
+const basse = note("&lt;c2*8 ab1*8 eb2*8 bb1*8&gt;").sound("sawtooth").lpf(600)
+const melodie = n("&lt;[0 2 4 4 5 4 2 4] [0 2 4 4 5 4 2 0]&gt;").scale("c4:minor").sound("supersaw").lpf(3000).gain(0.4)
+
+// TODO 1 : le dernier roulement doit finir par un silence
+const montee = sound("&lt;sd*4 sd*4 sd*8 sd*8&gt;").gain(0.5)
+
+// TODO 2 : ajoute la mélodie au drop
+const drop = stack(beat, basse)
+
+// TODO 3 : le drop doit durer 8 cycles
+$: arrange(
+  [4, montee],
+  [4, drop]
+)
+  </pre></div>
+  <div class="plan" data-pour="s5-defi1"></div>
+  <p class="duree muet"></p>
+  <div class="card outils">
+    <div class="label">🧰 Boîte à outils</div>
+    <ol>
+      <li><strong>TODO 1.</strong> Remplace le <strong>dernier</strong> <code>sd*8</code> par <code>[sd*8 -]</code>.
+        <br><span class="muet">▶ Écoute : un trou juste avant le drop.</span></li>
+      <li><strong>TODO 2.</strong> Écris <code>stack(beat, basse, melodie)</code>.
+        <br><span class="muet">▶ Écoute : tout arrive en même temps.</span></li>
+      <li><strong>TODO 3.</strong> Change le <code>4</code> devant <code>drop</code> pour <code>8</code>.
+        <br><span class="muet">▶ Écoute : le drop dure deux fois plus longtemps. Regarde le plan !</span></li>
+    </ol>
+  </div>
+  <h3>🔧 Défi 2 — Répare le drop</h3>
+  <p>Le message parle d'un mot inconnu. Compare bien les noms.</p>
+  <div class="strudel" data-id="s5-brise"><pre>
+const beat = sound("bd*4")
+const basse = note("c2*8").sound("sawtooth").lpf(600)
+
+$: stack(beat, base)
+  </pre></div>
+  <h3>🚀 Défi 3 — Le drop de ta chanson</h3>
+  <div class="card outils">
+    <div class="label">🧰 Boîte à outils</div>
+    <ol>
+      <li>Ouvre ta chanson dans le studio, dans un autre onglet.</li>
+      <li>Copie <strong>ton</strong> beat, <strong>ta</strong> basse et <strong>ta</strong> mélodie dans les variables ci-dessous.</li>
+      <li>Change la montée à ton goût.</li>
+    </ol>
+  </div>
+  <p><a href="../studio.html" target="_blank">Ouvrir le studio dans un autre onglet →</a></p>
+  <div class="strudel" data-id="s5-libre" data-nom="Ma chanson, étape 5" data-reprendre><pre>
+setcpm(130/4)
+
+const beat = stack(
+  sound("bd*4"),
+  sound("- cp - cp"),
+  sound("[- hh]*4")
+)
+const basse = note("&lt;c2*8 ab1*8 eb2*8 bb1*8&gt;").sound("sawtooth").lpf(600)
+const melodie = n("&lt;[0 2 4 4 5 4 2 4] [0 2 4 4 5 4 2 0]&gt;").scale("c4:minor").sound("supersaw").lpf(3000).gain(0.4)
+
+const montee = stack(
+  sound("&lt;sd*4 sd*4 sd*8 [sd*8 -]&gt;").gain(0.5),
+  note("&lt;c2*8 ab1*8 eb2*8 bb1*8&gt;").sound("sawtooth").lpf(saw.range(200, 3000).slow(4))
+)
+const drop = stack(beat, basse, melodie)
+
+$: arrange(
+  [4, montee],
+  [8, drop]
+)
+  </pre></div>
+  <div class="plan" data-pour="s5-libre"></div>
+  <p class="duree muet"></p>
+  <div class="card success">
+    <div class="label">🎹 Garde ta chanson !</div>
+    <p>Clique sur « Garder dans le studio ». À la séance 6, elle devient la musique de ton niveau.</p>
+    <p><a href="../studio.html">Ouvrir le studio →</a></p>
+  </div>
+</div>
+
+<!-- ═══════════ RÉSUMÉ ═══════════ -->
+<div class="section" id="sec-7">
+  <div class="section-header"><div class="section-number">🏁</div><h2>Résumé</h2></div>
+  <div class="defile"><table class="table">
+    <tr><th>Code</th><th>Ce que ça fait</th></tr>
+    <tr><td><code>const beat = …</code></td><td>Range de la musique dans une variable</td></tr>
+    <tr><td><code>stack(beat, basse)</code></td><td>Tout en même temps</td></tr>
+    <tr><td><code>arrange([4, montee], [8, drop])</code></td><td>Une partie après l'autre</td></tr>
+    <tr><td><code>saw.range(200, 3000).slow(4)</code></td><td>Monte pendant 4 cycles</td></tr>
+    <tr><td><code>[sd*8 -]</code></td><td>Roulement, puis silence</td></tr>
+  </table></div>
+  <h3>✅ Vérifie avec tes oreilles</h3>
+  <ul class="checklist">
+    <li><label><input type="checkbox"> Je sens que le drop s'en vient.</label></li>
+    <li><label><input type="checkbox"> Il y a un petit silence juste avant.</label></li>
+    <li><label><input type="checkbox"> Le drop est la partie la plus forte.</label></li>
+  </ul>
+  <div class="card">
+    <div class="label">La prochaine fois</div>
+    <p>🏆 <strong>Mon niveau</strong> : une chanson complète, du début à la fin.</p>
+  </div>
+</div>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,244 @@
+/* Style commun — couleurs inspirées de Geometry Dash :
+   bleu vif, vert lime, jaune, cyan, contours noirs */
+:root {
+  --bg:      #0d2a8a;
+  --surface: #0a1850;
+  --accent:  #00d9ff;
+  --accent2: #ffd83a;
+  --text:    #ffffff;
+  --muted:   #b3c6ff;
+  --success: #8cff3f;
+  --error:   #ff8fa3;
+  --warning: #ffb04a;
+  --code-bg: #050b2a;
+  --titre: 'Arial Rounded MT Bold', 'Segoe UI Black', 'Trebuchet MS', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg); color: var(--text);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 18px; line-height: 1.6;
+}
+a { color: var(--accent2); }
+code { font-family: 'Courier New', monospace; color: var(--accent2); }
+button { font-family: inherit; }
+:focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px; }
+
+/* ── Barre de progression ── */
+#progress-bar {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--surface); border-bottom: 2px solid var(--accent);
+  padding: 10px 20px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+}
+.progress-item, .back-btn {
+  padding: 4px 12px; border-radius: 20px; font-size: 13px; white-space: nowrap;
+  color: var(--muted); border: 1px solid var(--muted); text-decoration: none;
+}
+.progress-item.active {
+  color: var(--accent); border-color: var(--accent);
+  background: rgba(0,217,255,.15); font-weight: bold;
+}
+.back-btn:hover, .progress-item:hover { color: var(--text); border-color: var(--accent); }
+
+/* ── Mise en page ── */
+main { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+.section { margin-bottom: 80px; scroll-margin-top: 120px; }
+.section-header {
+  display: flex; align-items: center; gap: 16px;
+  margin-bottom: 24px; padding-bottom: 12px; border-bottom: 2px solid var(--accent);
+}
+.section-number {
+  background: var(--accent); color: white; width: 40px; height: 40px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;
+}
+h1 { font-size: 2.2em; color: var(--accent2); margin-bottom: 16px; line-height: 1.25; }
+h2 { font-size: 1.6em; }
+h3 { font-size: 1.2em; color: var(--accent2); margin: 28px 0 10px; }
+.muet { color: var(--muted); }
+
+/* ── Cartes ── */
+.card {
+  background: var(--surface); border-radius: 12px; padding: 20px 24px; margin: 16px 0;
+  border-left: 4px solid var(--accent);
+}
+.card ul, .card ol { padding-left: 22px; display: flex; flex-direction: column; gap: 8px; }
+.card.analogy { border-left-color: var(--accent2); }
+.card.warning { border-left-color: var(--warning); }
+.card.success { border-left-color: var(--success); }
+.card.outils  { border-left-color: #5cf0ff; }
+.card.papa    { border-left-color: #ff9df0; }
+.lignes { display: flex; flex-direction: column; gap: 10px; }
+.label {
+  display: inline-block; padding: 2px 10px; border-radius: 20px;
+  font-size: .8em; font-weight: bold; margin-bottom: 8px;
+  background: rgba(0,217,255,.2); color: var(--accent);
+}
+.analogy .label { background: rgba(255,216,58,.2); color: var(--accent2); }
+.warning .label { background: rgba(255,176,74,.2); color: var(--warning); }
+.success .label { background: rgba(140,255,63,.2); color: var(--success); }
+.outils .label  { background: rgba(92,240,255,.2); color: #5cf0ff; }
+.papa .label    { background: rgba(255,157,240,.2); color: #ff9df0; }
+
+.code-block {
+  background: var(--code-bg); border-radius: 10px; padding: 14px 18px; margin: 12px 0;
+  font-family: 'Courier New', monospace; font-size: 16px; line-height: 1.8;
+  white-space: pre-wrap; border: 1px solid rgba(0,217,255,.2); color: var(--text);
+}
+.code-block .str { color: var(--success); }
+.code-block .cm  { color: var(--muted); font-style: italic; }
+
+/* ── Boutons ── */
+.btn {
+  background: transparent; border: 1px solid var(--accent); color: var(--text);
+  padding: 7px 14px; border-radius: 8px; cursor: pointer; font-size: 15px;
+}
+.btn:hover:not(:disabled) { background: rgba(0,217,255,.25); }
+.btn:disabled { opacity: .4; cursor: not-allowed; }
+.btn.jouer { background: var(--success); border-color: var(--success); color: #050b2a; font-weight: bold; }
+.btn.jouer:hover { background: #b6ff85; }
+.btn.stop:not(:disabled) { border-color: var(--error); color: var(--error); }
+.btn.danger { border-color: var(--error); color: var(--error); }
+
+/* ── Éditeur Strudel ── */
+.editeur {
+  background: var(--code-bg); border: 2px solid rgba(0,217,255,.35);
+  border-radius: 12px; margin: 16px 0; overflow: hidden;
+}
+.editeur.joue { border-color: var(--success); }
+.editeur .barre, .editeur .symboles {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 14px;
+  background: var(--surface);
+}
+.editeur .symboles { padding: 6px 14px; font-size: 14px; }
+.btn.symbole { padding: 2px 12px; font-family: 'Courier New', monospace; font-weight: bold; }
+.editeur .zone-code { padding: 8px 4px; }
+.editeur .cm-editor { outline: none; }
+.editeur .message { padding: 10px 16px; font-size: 16px; }
+.editeur .message:empty { display: none; }
+.message.erreur { color: var(--error); }
+.message.ok { color: var(--success); }
+.message details { font-size: 13px; color: var(--muted); }
+.message summary { cursor: pointer; }
+.strudel > pre { padding: 16px; white-space: pre-wrap; font-size: 16px; }
+
+/* ── Exemples à cliquer ── */
+.puces { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+.puce {
+  background: var(--code-bg); color: var(--success); cursor: pointer;
+  border: 1px solid var(--accent); border-radius: 10px; padding: 8px 14px;
+  font-family: 'Courier New', monospace; font-size: 16px; text-align: left;
+}
+.puce::before { content: '▶ '; color: var(--accent2); }
+.puce:hover { background: rgba(0,217,255,.25); }
+
+/* ── Tableaux ── */
+.table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: .95em; }
+.table th {
+  background: rgba(0,217,255,.2); color: var(--accent); padding: 10px 14px; text-align: left; font-size: .9em;
+}
+.table td { padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,.06); vertical-align: top; }
+.defile { overflow-x: auto; }
+
+/* ── Quiz ── */
+.quiz { background: var(--surface); border-radius: 12px; padding: 20px 24px; margin: 24px 0; }
+.quiz h4 { margin-bottom: 14px; }
+.quiz .options { display: flex; flex-direction: column; gap: 8px; }
+.quiz .options button {
+  text-align: left; padding: 10px 16px; border-radius: 8px; cursor: pointer; color: var(--text);
+  border: 1px solid rgba(0,217,255,.35); background: rgba(0,217,255,.05);
+  font-family: 'Courier New', monospace; font-size: 16px;
+}
+.quiz .options button.correct { border-color: var(--success); color: var(--success); opacity: 1; }
+.quiz .options button.wrong { border-color: var(--error); color: var(--error); }
+.quiz .retour { margin-top: 10px; min-height: 28px; }
+
+/* ── Liste à cocher ── */
+.checklist { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.checklist label {
+  display: flex; gap: 12px; align-items: center; padding: 12px 16px; border-radius: 10px; cursor: pointer;
+  background: rgba(140,255,63,.06); border: 1px solid rgba(140,255,63,.25);
+}
+.checklist input { width: 22px; height: 22px; accent-color: var(--success); flex-shrink: 0; }
+
+/* ── Boîtes du rythme ── */
+.boites { margin: 14px 0; display: flex; flex-direction: column; gap: 6px; }
+.rangee { display: flex; flex: 1 1 0; min-width: 0; gap: 3px; }
+.rangee.cycle { background: var(--code-bg); border: 2px solid var(--muted); border-radius: 10px; padding: 5px; }
+.rangee .rangee { background: rgba(255,255,255,.16); border-radius: 7px; padding: 3px; }
+.boite {
+  flex: 1 1 0; min-width: 0; min-height: 44px; border-radius: 6px; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Courier New', monospace; font-weight: bold; color: #050b2a; background: #5cf0ff;
+}
+.boite.son-bd { background: var(--accent2); }
+.boite.son-cp, .boite.son-sd { background: #ff9df0; }
+.boite.son-hh, .boite.son-oh { background: var(--warning); }
+.boite.silence { background: transparent; border: 2px dashed rgba(143,147,171,.45); }
+
+/* ── Décor façon Geometry Dash ── */
+body {
+  background:
+    linear-gradient(rgba(255,255,255,.045) 2px, transparent 2px) 0 0 / 90px 90px,
+    linear-gradient(90deg, rgba(255,255,255,.045) 2px, transparent 2px) 0 0 / 90px 90px,
+    linear-gradient(#1746c9, #0a1f78) fixed;
+  min-height: 100vh;
+}
+h1, h2, h3, .btn, .label, .section-number, .progress-item, .pourcent { font-family: var(--titre); }
+h1 { color: var(--accent2); text-shadow: 3px 3px 0 #000; }
+h2 { text-shadow: 2px 2px 0 #000; }
+.card, .quiz, .panneau { border: 3px solid #000; border-left-width: 8px; }
+.card { border-left-color: var(--accent); }
+.quiz { border-left-color: var(--accent2); }
+.section-number { background: var(--success); color: #000; border: 3px solid #000; border-radius: 8px; }
+#progress-bar { background: #071142; border-bottom: none; padding-bottom: 20px; }
+.btn { border-width: 2px; }
+.btn.jouer { border: 2px solid #000; box-shadow: 0 3px 0 #000; }
+.btn.jouer:active { transform: translateY(3px); box-shadow: none; }
+.editeur { border: 3px solid #000; }
+.editeur.joue { border-color: var(--success); }
+.editeur .zone-code { --background: #050b2a; }
+.puce { border-width: 2px; }
+
+/* Avancement comme dans un niveau */
+.niveau { position: absolute; left: 0; right: 0; bottom: 0; height: 12px; background: #000; }
+.niveau > i { display: block; height: 100%; width: 0; background: linear-gradient(#c6ff8f, #55d400); }
+.pourcent { margin-left: auto; font-size: 14px; color: var(--success); }
+
+/* ── Recette et Détective ── */
+.card.recette { border-left-color: var(--success); background: #0b2a55; }
+.recette .label { background: var(--success); color: #000; }
+.card.detective { border-left-color: var(--accent2); }
+.detective .label { background: var(--accent2); color: #000; }
+.champ {
+  font: inherit; color: var(--text); background: var(--code-bg); border: 2px solid var(--accent);
+  border-radius: 8px; padding: 6px 12px; width: min(100%, 340px);
+}
+select.btn { background: var(--surface); max-width: 240px; }
+.tape { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin: 14px 0; }
+.tape output { font-family: var(--titre); font-size: 1.3em; color: var(--accent2); }
+
+/* ── Piano ── */
+.clavier { overflow-x: auto; margin: 16px 0; }
+.clavier .touches { display: flex; min-width: 760px; height: 130px; }
+.clavier button {
+  flex: 1 1 0; min-width: 0; border: 2px solid #000; border-radius: 0 0 6px 6px; cursor: pointer;
+  background: #fff; color: #050b2a; font: bold 13px 'Courier New', monospace;
+  display: flex; align-items: flex-end; justify-content: center; padding: 0 0 6px;
+}
+.clavier .noire {
+  flex: 0 0 26px; margin: 0 -13px; height: 80px; z-index: 1; background: #111; color: #fff; font-size: 11px;
+}
+.clavier button:active, .clavier button.allumee { background: var(--success); color: #000; }
+
+/* ── Plan de la chanson ── */
+.plan { display: flex; gap: 4px; margin: 16px 0 4px; }
+.plan div {
+  min-width: 0; overflow: hidden; border: 3px solid #000; border-radius: 6px; padding: 10px 4px;
+  text-align: center; color: #000; font: bold 14px var(--titre); background: var(--accent);
+}
+.plan small { display: block; font-weight: normal; }
+.plan .p-montee { background: var(--warning); }
+.plan .p-drop { background: var(--success); }
+.plan .p-pause { background: #ff9df0; }

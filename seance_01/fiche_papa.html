@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fiche papa — Séance 1</title>
+  <link rel="stylesheet" href="../commun/style.css">
+</head>
+<body>
+<div id="progress-bar"><a href="../index.html" class="back-btn">← Plan</a><strong>Fiche papa — contient les solutions</strong></div>
+<main>
+  <h1>Fiche papa — Séance 1, le beat</h1>
+
+  <div class="card">
+    <div class="label">L'idée en 30 secondes</div>
+    <p>La majorité de la musique électronique compte jusqu'à 4, en boucle. Le kick marque chaque temps, le clap répond sur 2 et 4, et le hi-hat remplit les espaces. C'est tout ce qu'il faut savoir aujourd'hui.</p>
+  </div>
+
+  <h2>Les mots à connaître</h2>
+  <div class="defile"><table class="table">
+    <tr><th>Mot</th><th>En clair</th><th>Parallèle avec le code</th></tr>
+    <tr><td>Temps</td><td>Quand on tape du pied</td><td>Un tic d'horloge</td></tr>
+    <tr><td>Mesure</td><td>Un groupe de 4 temps. Ici, c'est un cycle.</td><td>Un tour de boucle</td></tr>
+    <tr><td>Tempo (BPM)</td><td>Le nombre de temps par minute</td><td>La vitesse de la boucle</td></tr>
+    <tr><td>Motif</td><td>Le texte entre guillemets</td><td>Un tableau étiré pour remplir le cycle</td></tr>
+    <tr><td>Sous-groupe <code>[ ]</code></td><td>Des sons plus rapides dans une case</td><td>Un tableau dans un tableau</td></tr>
+    <tr><td>Contretemps</td><td>Le milieu entre deux temps : <code>[- hh]*4</code></td><td>Décalé d'une demi-case</td></tr>
+  </table></div>
+
+  <div class="card">
+    <div class="label">Pourquoi 120/4 ?</div>
+    <p><code>setcpm</code> veut dire « cycles par minute ». On veut 120 kicks par minute, et il y a 4 kicks par cycle. Donc 120 ÷ 4 = 30 cycles par minute. Le <code>/4</code> permet d'écrire le BPM directement.</p>
+  </div>
+
+  <h2>Déroulement, environ 45 min</h2>
+  <div class="defile"><table class="table">
+    <tr><th>Durée</th><th>Section</th><th>Quoi faire</th></tr>
+    <tr><td>3 min</td><td>Intro</td><td>Faire jouer l'exemple. Ne pas expliquer le code.</td></tr>
+    <tr><td>7 min</td><td>1. Le kick</td><td>Taper des mains avec le kick. Compter « 1, 2, 3, 4 » à voix haute.</td></tr>
+    <tr><td>5 min</td><td>2. Les 3 sons</td><td>Imiter chaque son avec la bouche.</td></tr>
+    <tr><td>6 min</td><td>3. Ensemble</td><td>Laisser Adam couper et remettre les musiciens.</td></tr>
+    <tr><td>5 min</td><td>4. Plus vite</td><td>Regarder les boîtes changer pendant qu'il écrit.</td></tr>
+    <tr><td>2 min</td><td>5. Le tempo</td><td>Trouver ensemble la vitesse préférée.</td></tr>
+    <tr><td>4 min</td><td>Recette et Détective</td><td>Mettre 1 minute de la chanson choisie. Taper le tempo au moins 8 fois. Si le résultat semble deux fois trop grand ou trop petit, c'est normal : essaie l'autre.</td></tr>
+    <tr><td>13 min</td><td>Défis</td><td>Adam au clavier. Le défi 3 est le plus important.</td></tr>
+  </table></div>
+  <p>Si le temps manque, saute le défi 2. Il se fait très bien un autre jour.</p>
+
+  <h2>Quoi écouter</h2>
+  <div class="card">
+    <ul>
+      <li><strong>Le clap est-il sur 2 et 4 ?</strong> Compte à voix haute. Le clap doit tomber sur « 2 » et « 4 ».</li>
+      <li><strong>Le hi-hat à contretemps :</strong> il tombe quand ton pied est en l'air.</li>
+      <li><strong>3 kicks contre 4 hi-hats</strong> (défi 2A) : ça sonne croche, car les deux lignes ne tombent pas ensemble. Ce n'est pas interdit en musique, mais ce n'est pas ce qu'on veut ici.</li>
+    </ul>
+  </div>
+
+  <h2>Solutions</h2>
+  <h3>Défi 1</h3>
+  <pre class="code-block">setcpm(130/4)
+$: sound("bd*4")
+$: sound("- cp - cp")
+$: sound("hh*8")</pre>
+  <h3>Défi 2</h3>
+  <div class="card">
+    <ul>
+      <li><strong>A.</strong> <code>"bd bd bd bd"</code> ou <code>"bd*4"</code></li>
+      <li><strong>B.</strong> <code>cpp</code> n'existe pas : <code>"- cp - cp"</code></li>
+      <li><strong>C.</strong> Il manque le <code>]</code> : <code>"[- hh]*4"</code>. Si Adam écrit <code>"[- hh*4]"</code>, ça joue aussi, mais le rythme est différent. Bonne occasion de comparer les deux !</li>
+    </ul>
+  </div>
+  <h3>Défi 3, un exemple</h3>
+  <pre class="code-block">setcpm(140/4)
+$: sound("bd*4")
+$: sound("- cp - [cp cp]")
+$: sound("[- hh]*4")
+$: sound("cr - - -")</pre>
+
+  <h2>Pièges probables</h2>
+  <div class="defile"><table class="table">
+    <tr><th>Ce qui arrive</th><th>Quoi faire</th></tr>
+    <tr><td>Le code change, mais pas la musique</td><td>Cliquer sur « Mettre à jour » ou faire <strong>Ctrl + Entrée</strong>.</td></tr>
+    <tr><td>Une seule ligne joue sur plusieurs</td><td>Il manque un <code>$:</code> au début d'une ligne. Sans <code>$:</code>, seule la dernière ligne joue.</td></tr>
+    <tr><td>Une erreur, mais la musique continue</td><td>Normal. L'ancienne version joue jusqu'à ce que le code soit réparé.</td></tr>
+    <tr><td>Les <code>[ ]</code> sont durs à taper</td><td>Utiliser les touches sous l'éditeur.</td></tr>
+    <tr><td>Un son arrive en retard la première fois</td><td>Il se télécharge. Au tour suivant, il est à l'heure.</td></tr>
+    <tr><td>Aucun son</td><td>Vérifier le volume et Internet, puis recharger la page. Le code est gardé.</td></tr>
+  </table></div>
+
+  <div class="card papa">
+    <div class="label">Après la séance</div>
+    <p>Note ce qui a bloqué et ce qui a fait sourire Adam. Ça servira à doser la séance 2.</p>
+  </div>
+</main>
+</body>
+</html>

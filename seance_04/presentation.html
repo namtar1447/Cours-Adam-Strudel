@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Séance 4 — Le gros son</title>
+  <link rel="stylesheet" href="../commun/style.css">
+  <script src="https://unpkg.com/@strudel/repl@1.3.0"></script>
+  <script src="../commun/strudel-kit.js"></script>
+  <script src="../commun/seance.js"></script>
+</head>
+<body>
+
+<div id="progress-bar">
+  <a href="../index.html" class="back-btn">← Plan</a>
+  <a class="progress-item" href="#sec-0">Intro</a>
+  <a class="progress-item" href="#sec-1">1. Le filtre</a>
+  <a class="progress-item" href="#sec-2">2. L'espace</a>
+  <a class="progress-item" href="#sec-3">3. L'arpège</a>
+  <a class="progress-item" href="#sec-4">4. Les rôles</a>
+  <a class="progress-item" href="#sec-5">Recette</a>
+  <a class="progress-item" href="#sec-6">Défis</a>
+  <a class="progress-item" href="#sec-7">Résumé</a>
+</div>
+
+<main>
+
+<div class="section" id="sec-0">
+  <h1>⚡ Séance 4 — Le gros son</h1>
+  <div class="card ">
+    <div class="label">Aujourd'hui</div>
+    <ul>
+      <li>Ouvrir et fermer un <strong>filtre</strong></li>
+      <li>Ajouter de l'<strong>écho</strong> et de l'<strong>espace</strong></li>
+      <li>Jouer un <strong>arpège</strong> de jeu vidéo</li>
+      <li>Donner un <strong>rôle</strong> à chaque son</li>
+    </ul>
+  </div>
+  <p class="muet">⏱ Environ 45 minutes · 🎧 Avec des écouteurs, on entend mieux les sons graves</p>
+  <h3>🎯 Où on s'en va</h3>
+  <p>Les mêmes notes, avant et après :</p>
+  <div class="strudel" data-id="s4-demo" data-nom="Exemple de la séance 4"><pre>
+setcpm(130/4)
+
+$: sound("bd*4")
+$: sound("- cp - cp")
+$: sound("[- hh]*4")
+$: note("&lt;c2*8 ab1*8 eb2*8 bb1*8&gt;").sound("sawtooth").lpf(600)
+$: n("&lt;[0 2 4 4 5 4 2 4] [0 2 4 4 5 4 2 0]&gt;").scale("c4:minor").sound("supersaw").lpf(3000).gain(0.4).room(0.3)
+$: n("[0 2 4 7]*4").scale("c5:minor").sound("square").gain(0.2).delay(0.4)
+  </pre></div>
+  <div class="puces">
+    <button class="puce" data-cible="s4-demo" data-code="setcpm(130/4)
+
+$: sound(&quot;bd*4&quot;)
+$: sound(&quot;- cp - cp&quot;)
+$: sound(&quot;[- hh]*4&quot;)
+$: note(&quot;&lt;c2*8 ab1*8 eb2*8 bb1*8&gt;&quot;).sound(&quot;sawtooth&quot;).lpf(600)
+$: n(&quot;&lt;[0 2 4 4 5 4 2 4] [0 2 4 4 5 4 2 0]&gt;&quot;).scale(&quot;c4:minor&quot;).sound(&quot;square&quot;).gain(0.4)">Avant</button>
+    <button class="puce" data-cible="s4-demo" data-code="setcpm(130/4)
+
+$: sound(&quot;bd*4&quot;)
+$: sound(&quot;- cp - cp&quot;)
+$: sound(&quot;[- hh]*4&quot;)
+$: note(&quot;&lt;c2*8 ab1*8 eb2*8 bb1*8&gt;&quot;).sound(&quot;sawtooth&quot;).lpf(600)
+$: n(&quot;&lt;[0 2 4 4 5 4 2 4] [0 2 4 4 5 4 2 0]&gt;&quot;).scale(&quot;c4:minor&quot;).sound(&quot;supersaw&quot;).lpf(3000).gain(0.4).room(0.3)
+$: n(&quot;[0 2 4 7]*4&quot;).scale(&quot;c5:minor&quot;).sound(&quot;square&quot;).gain(0.2).delay(0.4)">Après</button>
+  </div>
+  <div class="card papa">
+    <div class="label">🗣️ Explique à papa</div>
+    <ul>
+      <li>Qu'est-ce qui a changé ? Les notes ou le son ?</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ═══════════ LE FILTRE ═══════════ -->
+<div class="section" id="sec-1">
+  <div class="section-header"><div class="section-number">1</div><h2>Le filtre</h2></div>
+  <p>Clique sur « Jouer », puis glisse le curseur dans le code :</p>
+  <div class="strudel" data-id="s4-filtre" data-nom="Basse avec filtre"><pre>
+$: note("&lt;c2*8 ab1*8 eb2*8 bb1*8&gt;").sound("sawtooth").lpf(slider(600, 100, 4000))
+  </pre></div>
+  <div class="card analogy">
+    <div class="label">Analogie — la porte</div>
+    <div class="lignes">
+      <span>🚪 <strong>Porte fermée</strong> <code>lpf(200)</code> → on entend seulement les « boum »</span>
+      <span>🔓 <strong>Porte ouverte</strong> <code>lpf(4000)</code> → on entend tout</span>
+    </div>
+  </div>
+  <h3>🤖 Un filtre qui bouge tout seul</h3>
+  <div class="strudel" data-id="s4-auto" data-nom="Filtre qui bouge"><pre>
+$: note("&lt;c2*8 ab1*8 eb2*8 bb1*8&gt;").sound("sawtooth").lpf(sine.range(200, 3000).slow(4))
+  </pre></div>
+  <div class="puces">
+    <button class="puce" data-cible="s4-auto" data-code="$: note(&quot;&lt;c2*8 ab1*8 eb2*8 bb1*8&gt;&quot;).sound(&quot;sawtooth&quot;).lpf(sine.range(200, 3000).slow(8))">Lent</button>
+    <button class="puce" data-cible="s4-auto" data-code="$: note(&quot;&lt;c2*8 ab1*8 eb2*8 bb1*8&gt;&quot;).sound(&quot;sawtooth&quot;).lpf(sine.range(200, 3000).fast(4))">Rapide</button>
+  </div>
+  <div class="card ">
+    <div class="label">À retenir</div>
+    <ul>
+      <li><code>sine.range(200, 3000)</code> va de 200 à 3000 et revient</li>
+      <li><code>.slow(4)</code> = le voyage dure 4 cycles</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ═══════════ ÉCHO ET ESPACE ═══════════ -->
+<div class="section" id="sec-2">
+  <div class="section-header"><div class="section-number">2</div><h2>Écho et espace</h2></div>
+  <div class="strudel" data-id="s4-echo"><pre>
+$: n("0 - - 4 - - 2 -").scale("c5:minor").sound("square").gain(0.3)
+  </pre></div>
+  <div class="puces">
+    <button class="puce" data-cible="s4-echo" data-code="$: n(&quot;0 - - 4 - - 2 -&quot;).scale(&quot;c5:minor&quot;).sound(&quot;square&quot;).gain(0.3)">Sec</button>
+    <button class="puce" data-cible="s4-echo" data-code="$: n(&quot;0 - - 4 - - 2 -&quot;).scale(&quot;c5:minor&quot;).sound(&quot;square&quot;).gain(0.3).delay(0.6)">Écho : delay</button>
+    <button class="puce" data-cible="s4-echo" data-code="$: n(&quot;0 - - 4 - - 2 -&quot;).scale(&quot;c5:minor&quot;).sound(&quot;square&quot;).gain(0.3).room(2)">Grande salle : room</button>
+    <button class="puce" data-cible="s4-echo" data-code="$: n(&quot;0 - - 4 - - 2 -&quot;).scale(&quot;c5:minor&quot;).sound(&quot;square&quot;).gain(0.3).delay(0.5).room(1)">Les deux</button>
+  </div>
+  <div class="card warning">
+    <div class="label">⚠ Pas trop !</div>
+    <ul>
+      <li>Écho et salle sur la <strong>mélodie</strong> : oui</li>
+      <li>Sur le <strong>kick</strong> et la <strong>basse</strong> : non, ça devient de la bouillie</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ═══════════ L'ARPÈGE DE JEU VIDÉO ═══════════ -->
+<div class="section" id="sec-3">
+  <div class="section-header"><div class="section-number">3</div><h2>L'arpège de jeu vidéo</h2></div>
+  <div class="strudel" data-id="s4-arpege" data-nom="Arpège"><pre>
+$: n("[0 2 4 7]*4").scale("c4:minor").sound("square").gain(0.3)
+  </pre></div>
+  <div class="puces">
+    <button class="puce" data-cible="s4-arpege" data-code="$: n(&quot;0 2 4 7&quot;).scale(&quot;c4:minor&quot;).sound(&quot;square&quot;).gain(0.3)">Lent</button>
+    <button class="puce" data-cible="s4-arpege" data-code="$: n(&quot;[0 2 4 7]*4&quot;).scale(&quot;c4:minor&quot;).sound(&quot;square&quot;).gain(0.3)">Rapide</button>
+    <button class="puce" data-cible="s4-arpege" data-code="$: n(&quot;[0 2 4 7 4 2]*2&quot;).scale(&quot;c4:minor&quot;).sound(&quot;square&quot;).gain(0.3)">Il monte et descend</button>
+    <button class="puce" data-cible="s4-arpege" data-code="$: n(&quot;[0 2 4 7]*4&quot;).scale(&quot;c5:minor&quot;).sound(&quot;square&quot;).gain(0.2).delay(0.5)">Avec de l'écho</button>
+  </div>
+  <div class="card ">
+    <div class="label">À retenir</div>
+    <ul>
+      <li>Arpège = 3 ou 4 notes qui courent très vite</li>
+      <li>Il remplit le haut et donne de l'énergie</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ═══════════ CHACUN SON ÉTAGE ═══════════ -->
+<div class="section" id="sec-4">
+  <div class="section-header"><div class="section-number">4</div><h2>Chacun son étage</h2></div>
+  <div class="defile"><table class="table">
+    <tr><th>Étage</th><th>Rôle</th><th>Son</th><th>Truc</th></tr>
+    <tr><td>🔝 Aigu</td><td>Énergie</td><td>hi-hat, arpège</td><td>Pas trop fort</td></tr>
+    <tr><td>🎤 Milieu</td><td>La vedette</td><td>mélodie</td><td>On doit bien l'entendre</td></tr>
+    <tr><td>🏗️ Grave</td><td>Fondation</td><td>kick, basse</td><td>Un seul synthé grave</td></tr>
+  </table></div>
+  <div class="quiz" data-bonne="1" data-indice1="Regarde le tableau : combien de synthés à l&#x27;étage grave ?" data-indice2="Quand tout le monde parle au même étage, on ne comprend plus rien." data-pourquoi="Un seul synthé grave, et tout devient plus clair.">
+    <h4>🤔 Ta chanson a 3 synthés graves. On n'entend plus rien de clair. Que fais-tu ?</h4>
+    <div class="options">
+      <button type="button">Je monte le volume de tout</button>
+      <button type="button">J'en garde un seul dans le grave</button>
+      <button type="button">J'ajoute de l'écho</button>
+    </div>
+    <div class="retour" role="status"></div>
+  </div>
+</div>
+
+<!-- ═══════════ LA RECETTE DU GROS SON ═══════════ -->
+<div class="section" id="sec-5">
+  <div class="section-header"><div class="section-number">🍳</div><h2>La recette du gros son</h2></div>
+  <div class="card recette">
+    <div class="label">🍳 Recette 4 — le gros son</div>
+    <ol>
+      <li><strong>Un rôle</strong> par son : grave, milieu, aigu</li>
+      <li>Une seule <strong>vedette</strong> : la mélodie</li>
+      <li><strong>Écho</strong> en haut, <strong>rien</strong> en bas</li>
+      <li>Baisse ce qui dérange avant de monter le reste</li>
+    </ol>
+  </div>
+  <div class="card detective">
+    <div class="label">🕵️ Détective — 3 minutes</div>
+    <p style="margin-bottom:12px">Ta chanson : <input class="champ" data-garde="chanson-detective" placeholder="Nom de ta chanson" aria-label="Nom de ta chanson"></p>
+    <ul>
+      <li>Trouve un son grave, un son du milieu et un son aigu.</li>
+      <li>Entends-tu de l'écho ? Sur quel son ?</li>
+      <li>Entends-tu un son qui s'ouvre, comme une porte ?</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ═══════════ À TOI DE JOUER ! ═══════════ -->
+<div class="section" id="sec-6">
+  <div class="section-header"><div class="section-number">🎮</div><h2>À toi de jouer !</h2></div>
+  <h3>🧩 Défi 1 — Donne du son</h3>
+  <div class="strudel" data-id="s4-defi1" data-nom="Mon gros son du défi 1"><pre>
+setcpm(130/4)
+
+$: sound("bd*4")
+$: sound("- cp - cp")
+$: sound("[- hh]*4")
+
+// TODO 1 : ouvre la porte de la basse
+$: note("&lt;c2*8 ab1*8 eb2*8 bb1*8&gt;").sound("sawtooth").lpf(150)
+
+// TODO 2 : ajoute de l'écho à la mélodie
+$: n("&lt;[0 2 4 4 5 4 2 4] [0 2 4 4 5 4 2 0]&gt;").scale("c4:minor").sound("square").gain(0.4)
+  </pre></div>
+  <div class="card outils">
+    <div class="label">🧰 Boîte à outils</div>
+    <ol>
+      <li><strong>TODO 1.</strong> Change <code>150</code> pour <code>800</code>.
+        <br><span class="muet">▶ Écoute : la basse apparaît.</span></li>
+      <li><strong>TODO 2.</strong> Ajoute <code>.delay(0.5)</code> à la fin de la ligne.
+        <br><span class="muet">▶ Écoute : la mélodie se répète au loin.</span></li>
+    </ol>
+  </div>
+  <h3>🔧 Défi 2 — Nettoie la bouillie</h3>
+  <p>Tout est mélangé ! Enlève 2 effets qui ne vont pas en bas.</p>
+  <div class="strudel" data-id="s4-brise"><pre>
+setcpm(130/4)
+
+$: sound("bd*4").room(3)
+$: note("&lt;c2*8 ab1*8 eb2*8 bb1*8&gt;").sound("sawtooth").lpf(600).delay(0.7)
+$: n("&lt;[0 2 4 4 5 4 2 4] [0 2 4 4 5 4 2 0]&gt;").scale("c4:minor").sound("square").gain(0.4)
+  </pre></div>
+  <h3>🚀 Défi 3 — Le son de ta chanson</h3>
+  <div class="card ">
+    <div class="label">Les règles</div>
+    <ul>
+      <li>Change le synthé de ta mélodie : <code>square</code>, <code>sawtooth</code>, <code>triangle</code> ou <code>supersaw</code></li>
+      <li>Un écho ou une grande salle, en haut seulement</li>
+      <li>Un arpège, ou un filtre qui bouge</li>
+    </ul>
+  </div>
+  <div class="strudel" data-id="s4-libre" data-nom="Ma chanson, étape 4" data-reprendre><pre>
+setcpm(130/4)
+
+$: sound("bd*4")
+$: sound("- cp - cp")
+$: sound("[- hh]*4")
+$: note("&lt;c2*8 ab1*8 eb2*8 bb1*8&gt;").sound("sawtooth").lpf(600)
+$: n("&lt;[0 2 4 4 5 4 2 4] [0 2 4 4 5 4 2 0]&gt;").scale("c4:minor").sound("square").gain(0.4)
+  </pre></div>
+  <div class="card success">
+    <div class="label">🎹 Garde ta chanson !</div>
+    <p>Clique sur « Garder dans le studio ». À la séance 5, on prépare le drop !</p>
+    <p><a href="../studio.html">Ouvrir le studio →</a></p>
+  </div>
+</div>
+
+<!-- ═══════════ RÉSUMÉ ═══════════ -->
+<div class="section" id="sec-7">
+  <div class="section-header"><div class="section-number">🏁</div><h2>Résumé</h2></div>
+  <div class="defile"><table class="table">
+    <tr><th>Code</th><th>Ce que ça fait</th></tr>
+    <tr><td><code>.lpf(600)</code></td><td>Le filtre : petit = fermé, grand = ouvert</td></tr>
+    <tr><td><code>slider(600, 100, 4000)</code></td><td>Un curseur : départ, minimum, maximum</td></tr>
+    <tr><td><code>sine.range(200, 3000).slow(4)</code></td><td>Un nombre qui bouge tout seul</td></tr>
+    <tr><td><code>.delay(0.5)</code></td><td>De l'écho</td></tr>
+    <tr><td><code>.room(1)</code></td><td>Une grande salle</td></tr>
+    <tr><td><code>n("[0 2 4 7]*4")</code></td><td>Un arpège</td></tr>
+    <tr><td><code>.sound("supersaw")</code></td><td>Un très gros synthé</td></tr>
+  </table></div>
+  <h3>✅ Vérifie avec tes oreilles</h3>
+  <ul class="checklist">
+    <li><label><input type="checkbox"> J'entends bien la mélodie.</label></li>
+    <li><label><input type="checkbox"> Le kick reste net.</label></li>
+    <li><label><input type="checkbox"> J'ai un son grave, un au milieu et un aigu.</label></li>
+  </ul>
+  <div class="card">
+    <div class="label">La prochaine fois</div>
+    <p>💥 <strong>Le drop</strong> : faire attendre, puis tout lancer !</p>
+  </div>
+</div>
+
+</main>
+</body>
+</html>

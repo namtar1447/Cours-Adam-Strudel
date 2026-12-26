@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Séance 6 — Mon niveau</title>
+  <link rel="stylesheet" href="../commun/style.css">
+  <script src="https://unpkg.com/@strudel/repl@1.3.0"></script>
+  <script src="../commun/strudel-kit.js"></script>
+  <script src="../commun/seance.js"></script>
+</head>
+<body>
+
+<div id="progress-bar">
+  <a href="../index.html" class="back-btn">← Plan</a>
+  <a class="progress-item" href="#sec-0">Intro</a>
+  <a class="progress-item" href="#sec-1">1. Le niveau</a>
+  <a class="progress-item" href="#sec-2">2. Le plan</a>
+  <a class="progress-item" href="#sec-3">Recette</a>
+  <a class="progress-item" href="#sec-4">Ma chanson</a>
+  <a class="progress-item" href="#sec-5">Le spectacle</a>
+</div>
+
+<main>
+
+<div class="section" id="sec-0">
+  <h1>🏆 Séance 6 — Mon niveau</h1>
+  <div class="card ">
+    <div class="label">Aujourd'hui</div>
+    <ul>
+      <li>Faire le <strong>plan</strong> d'une chanson</li>
+      <li>Associer chaque partie à un <strong>moment du niveau</strong></li>
+      <li>Terminer <strong>ta chanson</strong></li>
+      <li>La <strong>présenter</strong> à ta famille</li>
+    </ul>
+  </div>
+  <p class="muet">⏱ Environ 45 minutes · 🎧 Avec des écouteurs, on entend mieux les sons graves</p>
+  <h3>🎯 Une chanson complète</h3>
+  <p>Environ une minute, avec un début, deux drops et une fin :</p>
+  <div class="strudel" data-id="s6-demo" data-nom="Exemple de chanson complète"><pre>
+setcpm(140/4)
+
+// 🧱 LES MORCEAUX
+const kick = sound("bd*4")
+const clap = sound("- cp - cp")
+const hihat = sound("[- hh]*4")
+const basse = note("&lt;c2*8 ab1*8 eb2*8 bb1*8&gt;").sound("sawtooth").lpf(600)
+const melodie = n("&lt;[0 2 4 4 5 4 2 4] [0 2 4 4 5 4 2 0]&gt;").scale("c4:minor").sound("supersaw").lpf(3000).gain(0.4)
+const arpege = n("[0 2 4 7]*4").scale("c5:minor").sound("square").gain(0.2).delay(0.4)
+
+// 🎬 LES PARTIES
+const intro = stack(kick, hihat)
+const montee = stack(
+  sound("&lt;sd*4 sd*4 sd*8 [sd*8 -]&gt;").gain(0.5),
+  arpege
+)
+const drop = stack(kick, clap, hihat, basse, melodie)
+const pause = stack(melodie, arpege)
+const fin = stack(kick, basse)
+
+// 🗺️ LE PLAN
+$: arrange(
+  [4, intro],
+  [4, montee],
+  [8, drop],
+  [4, pause],
+  [4, montee],
+  [8, drop],
+  [4, fin]
+)
+  </pre></div>
+  <div class="plan" data-pour="s6-demo"></div>
+  <p class="duree muet"></p>
+  <div class="card papa">
+    <div class="label">🗣️ Explique à papa</div>
+    <ul>
+      <li>Quelle partie préfères-tu ?</li>
+      <li>Pourquoi y a-t-il une pause entre les deux drops ?</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ═══════════ LA CHANSON ET LE NIVEAU ═══════════ -->
+<div class="section" id="sec-1">
+  <div class="section-header"><div class="section-number">1</div><h2>La chanson et le niveau</h2></div>
+  <div class="defile"><table class="table">
+    <tr><th>Partie</th><th>Dans la chanson</th><th>Dans le niveau</th></tr>
+    <tr><td>🚪 <code>intro</code></td><td>Peu de sons</td><td>Des sauts faciles, on s'habitue</td></tr>
+    <tr><td>🎢 <code>montee</code></td><td>Ça accélère</td><td>Les obstacles se rapprochent</td></tr>
+    <tr><td>💥 <code>drop</code></td><td>Tout joue</td><td>Changement de décor, le vaisseau !</td></tr>
+    <tr><td>😌 <code>pause</code></td><td>Sans kick</td><td>On respire, on flotte</td></tr>
+    <tr><td>🏁 <code>fin</code></td><td>Les sons partent</td><td>La ligne d'arrivée</td></tr>
+  </table></div>
+  <div class="quiz" data-bonne="2" data-indice1="Quand la musique est-elle la plus forte ?" data-indice2="Le joueur attend ce moment depuis la montée." data-pourquoi="L&#x27;image et le son explosent en même temps.">
+    <h4>🤔 Où mettrais-tu le passage le plus spectaculaire du niveau ?</h4>
+    <div class="options">
+      <button type="button">Dans l'intro</button>
+      <button type="button">Dans la pause</button>
+      <button type="button">Sur le drop</button>
+    </div>
+    <div class="retour" role="status"></div>
+  </div>
+</div>
+
+<!-- ═══════════ DESSINE TON PLAN ═══════════ -->
+<div class="section" id="sec-2">
+  <div class="section-header"><div class="section-number">2</div><h2>Dessine ton plan</h2></div>
+  <div class="card outils">
+    <div class="label">✏️ Sur papier d'abord</div>
+    <ol>
+      <li>Dessine une longue ligne : ton niveau.</li>
+      <li>Coupe-la en 5 à 7 parties.</li>
+      <li>Écris un nom et un nombre de cycles : <strong>4</strong> ou <strong>8</strong>.</li>
+      <li>Dessine un obstacle ou un décor dans chaque partie.</li>
+    </ol>
+  </div>
+  <h3>🧪 Joue avec le plan</h3>
+  <p>Change les nombres et l'ordre. Le dessin suit !</p>
+  <div class="strudel" data-id="s6-plan"><pre>
+setcpm(140/4)
+
+const calme = n("0 2 4 2").scale("c4:minor").sound("triangle")
+const drop = stack(sound("bd*4"), note("c2*8").sound("sawtooth").lpf(600))
+
+$: arrange(
+  [2, calme],
+  [4, drop],
+  [2, calme]
+)
+  </pre></div>
+  <div class="plan" data-pour="s6-plan"></div>
+  <p class="duree muet"></p>
+</div>
+
+<!-- ═══════════ LA RECETTE D'UNE CHANSON ═══════════ -->
+<div class="section" id="sec-3">
+  <div class="section-header"><div class="section-number">🍳</div><h2>La recette d'une chanson</h2></div>
+  <div class="card recette">
+    <div class="label">🍳 Recette 6 — la chanson</div>
+    <ol>
+      <li><strong>Commence petit</strong> : 1 ou 2 sons</li>
+      <li><strong>Ajoute ou enlève</strong> un son à chaque partie</li>
+      <li><strong>Deux drops</strong>, avec une pause entre les deux</li>
+      <li>Le 2<sup>e</sup> drop a <strong>quelque chose de plus</strong></li>
+      <li><strong>Finis petit</strong> : enlève les sons un à un</li>
+    </ol>
+  </div>
+  <div class="card detective">
+    <div class="label">🕵️ Détective — 3 minutes</div>
+    <p style="margin-bottom:12px">Ta chanson : <input class="champ" data-garde="chanson-detective" placeholder="Nom de ta chanson" aria-label="Nom de ta chanson"></p>
+    <ul>
+      <li>Fais le plan de ta chanson sur papier.</li>
+      <li>Combien de drops ? Le 2<sup>e</sup> est-il différent ?</li>
+      <li>Quelle idée peux-tu emprunter pour ta chanson à toi ?</li>
+    </ul>
+  </div>
+  <div class="card ">
+    <div class="label">💡 S'inspirer, ce n'est pas copier</div>
+    <ul>
+      <li>Emprunter une <strong>idée</strong> (« une pause sans kick ») : oui !</li>
+      <li>Recopier la mélodie d'un autre et dire que c'est la tienne : non</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ═══════════ TA CHANSON À TOI ═══════════ -->
+<div class="section" id="sec-4">
+  <div class="section-header"><div class="section-number">🎮</div><h2>Ta chanson à toi</h2></div>
+  <h3>🧩 Échauffement — Un 2<sup>e</sup> drop plus gros</h3>
+  <div class="strudel" data-id="s6-defi1" data-nom="Chanson avec drop2"><pre>
+setcpm(140/4)
+
+// 🧱 LES MORCEAUX
+const kick = sound("bd*4")
+const clap = sound("- cp - cp")
+const hihat = sound("[- hh]*4")
+const basse = note("&lt;c2*8 ab1*8 eb2*8 bb1*8&gt;").sound("sawtooth").lpf(600)
+const melodie = n("&lt;[0 2 4 4 5 4 2 4] [0 2 4 4 5 4 2 0]&gt;").scale("c4:minor").sound("supersaw").lpf(3000).gain(0.4)
+const arpege = n("[0 2 4 7]*4").scale("c5:minor").sound("square").gain(0.2).delay(0.4)
+
+// 🎬 LES PARTIES
+const intro = stack(kick, hihat)
+const montee = stack(
+  sound("&lt;sd*4 sd*4 sd*8 [sd*8 -]&gt;").gain(0.5),
+  arpege
+)
+const drop = stack(kick, clap, hihat, basse, melodie)
+// TODO 1 : ajoute arpege dans ce deuxième drop
+const drop2 = stack(kick, clap, hihat, basse, melodie)
+const pause = stack(melodie, arpege)
+const fin = stack(kick, basse)
+
+// 🗺️ LE PLAN
+// TODO 2 : le deuxième drop doit être drop2
+$: arrange(
+  [4, intro],
+  [4, montee],
+  [8, drop],
+  [4, pause],
+  [4, montee],
+  [8, drop],
+  [4, fin]
+)
+  </pre></div>
+  <div class="plan" data-pour="s6-defi1"></div>
+  <p class="duree muet"></p>
+  <div class="card outils">
+    <div class="label">🧰 Boîte à outils</div>
+    <ol>
+      <li><strong>TODO 1.</strong> Ajoute <code>, arpege</code> après <code>melodie</code> dans <code>drop2</code>.
+        <br><span class="muet">▶ Écoute : rien de nouveau encore, c'est normal.</span></li>
+      <li><strong>TODO 2.</strong> Dans le plan, change le <strong>deuxième</strong> <code>drop</code> pour <code>drop2</code>.
+        <br><span class="muet">▶ Écoute : le deuxième drop est plus rempli.</span></li>
+    </ol>
+  </div>
+  <h3>🚀 Le grand projet</h3>
+  <div class="card outils">
+    <div class="label">🧰 Boîte à outils</div>
+    <ol>
+      <li>Choisis « 📂 Prendre ma chanson » pour reprendre ton étape 5, ou pars du modèle.</li>
+      <li>Remplace les morceaux par <strong>les tiens</strong>.</li>
+      <li>Suis <strong>ton plan</strong> sur papier.</li>
+      <li>Écoute tout, du début à la fin. Change <strong>une chose à la fois</strong>.</li>
+      <li>Donne-lui un <strong>nom</strong> dans le studio.</li>
+    </ol>
+  </div>
+  <div class="strudel" data-id="s6-libre" data-nom="Ma chanson finale" data-reprendre><pre>
+setcpm(140/4)
+
+// 🧱 LES MORCEAUX
+const kick = sound("bd*4")
+const clap = sound("- cp - cp")
+const hihat = sound("[- hh]*4")
+const basse = note("&lt;c2*8 ab1*8 eb2*8 bb1*8&gt;").sound("sawtooth").lpf(600)
+const melodie = n("&lt;[0 2 4 4 5 4 2 4] [0 2 4 4 5 4 2 0]&gt;").scale("c4:minor").sound("supersaw").lpf(3000).gain(0.4)
+const arpege = n("[0 2 4 7]*4").scale("c5:minor").sound("square").gain(0.2).delay(0.4)
+
+// 🎬 LES PARTIES
+const intro = stack(kick, hihat)
+const montee = stack(
+  sound("&lt;sd*4 sd*4 sd*8 [sd*8 -]&gt;").gain(0.5),
+  arpege
+)
+const drop = stack(kick, clap, hihat, basse, melodie)
+const pause = stack(melodie, arpege)
+const fin = stack(kick, basse)
+
+// 🗺️ LE PLAN
+$: arrange(
+  [4, intro],
+  [4, montee],
+  [8, drop],
+  [4, pause],
+  [4, montee],
+  [8, drop],
+  [4, fin]
+)
+  </pre></div>
+  <div class="plan" data-pour="s6-libre"></div>
+  <p class="duree muet"></p>
+  <div class="card success">
+    <div class="label">🎹 Garde ta chanson !</div>
+    <p>Clique sur « Garder dans le studio ». Puis donne-lui son vrai nom, et exporte-la dans un fichier.</p>
+    <p><a href="../studio.html">Ouvrir le studio →</a></p>
+  </div>
+</div>
+
+<!-- ═══════════ LE SPECTACLE ═══════════ -->
+<div class="section" id="sec-5">
+  <div class="section-header"><div class="section-number">🎤</div><h2>Le spectacle</h2></div>
+  <div class="card success">
+    <div class="label">Présente ton œuvre</div>
+    <ol>
+      <li><strong>Le nom</strong> de ta chanson et de ton niveau</li>
+      <li><strong>Ton dessin</strong> du niveau : suis-le avec le doigt pendant que ça joue</li>
+      <li><strong>Ton passage préféré</strong>, et comment tu l'as fait</li>
+      <li><strong>En direct</strong> : change une chose pendant que ça joue !</li>
+    </ol>
+  </div>
+  <h3>🏅 Tout ce que tu sais faire</h3>
+  <div class="defile"><table class="table">
+    <tr><th>Séance</th><th>Recette</th></tr>
+    <tr><td>🥁 Beat</td><td>Kick partout, clap sur 2 et 4, hi-hat entre les deux</td></tr>
+    <tr><td>🎸 Basse</td><td>4 notes graves qui tournent</td></tr>
+    <tr><td>🎵 Mélodie</td><td>Petite idée, répétée, fin qui change</td></tr>
+    <tr><td>⚡ Gros son</td><td>Un rôle par son</td></tr>
+    <tr><td>💥 Drop</td><td>Calme, monte, coupe, lance</td></tr>
+    <tr><td>🏆 Chanson</td><td>Commence petit, deux drops, finis petit</td></tr>
+  </table></div>
+  <h3>✅ Vérifie avec tes oreilles</h3>
+  <ul class="checklist">
+    <li><label><input type="checkbox"> Ma chanson a un début, un drop et une fin.</label></li>
+    <li><label><input type="checkbox"> Je peux chanter ma mélodie.</label></li>
+    <li><label><input type="checkbox"> Je suis fier de ma chanson !</label></li>
+  </ul>
+  <div class="card">
+    <div class="label">Et après ?</div>
+    <p>Le studio reste ouvert. Une nouvelle chanson, un nouveau niveau… c'est toi le compositeur !</p>
+    <p><a href="../studio.html">Ouvrir le studio →</a></p>
+  </div>
+</div>
+
+</main>
+</body>
+</html>

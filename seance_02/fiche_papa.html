@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fiche papa — Séance 2</title>
+  <link rel="stylesheet" href="../commun/style.css">
+</head>
+<body>
+<div id="progress-bar"><a href="../index.html" class="back-btn">← Plan</a><strong>Fiche papa — contient les solutions</strong></div>
+<main>
+  <h1>Fiche papa — Séance 2, la basse</h1>
+  <div class="card">
+    <div class="label">L'idée en 30 secondes</div>
+    <p>La basse, c'est la fondation. Quatre notes graves qui tournent suffisent pour une chanson complète. La plupart des chansons répètent une suite de 4 notes ou accords du début à la fin.</p>
+  </div>
+  <h2>Les mots à connaître</h2>
+  <div class="defile"><table class="table">
+    <tr><th>Mot</th><th>En clair</th><th>Parallèle avec le code</th></tr>
+    <tr><td>Note</td><td>Une hauteur de son : c = do, d = ré, e = mi, f = fa, g = sol, a = la, b = si</td><td>Une valeur</td></tr>
+    <tr><td>Octave</td><td>La même note, 2 fois plus aiguë. C'est le chiffre.</td><td>Multiplier la fréquence par 2</td></tr>
+    <tr><td>Bémol <code>b</code></td><td>La touche noire à gauche</td><td>Un cran de moins (−1)</td></tr>
+    <tr><td>Suite d'accords</td><td>Les 4 notes de basse qui tournent</td><td><code>tableau[cycle % 4]</code></td></tr>
+    <tr><td>Tonique</td><td>La note « maison », ici do</td><td>Le point de départ</td></tr>
+  </table></div>
+  <h2>Déroulement, environ 45 min</h2>
+  <div class="defile"><table class="table">
+    <tr><th>Durée</th><th>Section</th><th>Quoi faire</th></tr>
+    <tr><td>3 min</td><td>Intro</td><td>Faire écouter avec et sans basse.</td></tr>
+    <tr><td>7 min</td><td>1. Grave ou aigu ?</td><td>Jouer au piano. Faire deviner : plus haut ou plus bas ?</td></tr>
+    <tr><td>4 min</td><td>2. Le synthé</td><td>Donner un surnom à chaque son.</td></tr>
+    <tr><td>7 min</td><td>3. La boucle</td><td>Compter les cycles sur ses doigts.</td></tr>
+    <tr><td>4 min</td><td>4. Avec le kick</td><td>Comparer les deux boutons.</td></tr>
+    <tr><td>4 min</td><td>Recette et Détective</td><td>Reprendre la même chanson qu'à la séance 1.</td></tr>
+    <tr><td>16 min</td><td>Défis</td><td>Garder du temps pour le défi 3.</td></tr>
+  </table></div>
+  <h2>Quoi écouter</h2>
+  <div class="card ">
+    <div class="label">Avec tes oreilles</div>
+    <ul>
+      <li><strong>La basse disparaît ?</strong> Les petits haut-parleurs ne rendent pas les sons très graves. Prends des écouteurs avant de changer le code.</li>
+      <li><strong>La maison :</strong> quand la boucle revient à <code>c</code>, on sent un retour. Essaie de l'annoncer avec Adam.</li>
+      <li><strong>Boucles A et B</strong> sont plutôt sérieuses. <strong>La C</strong> est plus joyeuse. Il n'y a pas de mauvais nom.</li>
+    </ul>
+  </div>
+  <h2>Solutions</h2>
+  <h3>Défi 1</h3>
+  <pre class="code-block">setcpm(130/4)
+
+$: sound("bd*4")
+$: sound("- cp - cp")
+$: sound("[- hh]*4")
+$: note("&lt;c2*8 ab1*8 eb2*8 bb1*8&gt;").sound("sawtooth").lpf(600)</pre>
+  <h3>Défi 2</h3>
+  <p><strong>A.</strong> <code>eb5</code> devient <code>eb2</code>. <strong>B.</strong> <code>sawtoth</code> devient <code>sawtooth</code>.</p>
+  <h3>Défi 3, des notes qui vont bien ensemble</h3>
+  <p>Commencer par <code>c2</code>, puis piger dans <code>ab1</code>, <code>bb1</code>, <code>eb2</code>, <code>f1</code> et <code>g1</code>. Presque toutes les combinaisons marchent.</p>
+  <h2>Pièges probables</h2>
+  <div class="defile"><table class="table">
+    <tr><th>Ce qui arrive</th><th>Quoi faire</th></tr>
+    <tr><td>Adam veut écrire « do »</td><td>Strudel utilise les lettres. Le piano aide à les trouver.</td></tr>
+    <tr><td>Une note sonne faux</td><td>Vérifier le <code>b</code> : <code>e</code> et <code>eb</code> sont deux touches différentes. Avec la mélodie de la séance 3, il faut <code>eb</code>, <code>ab</code> et <code>bb</code>.</td></tr>
+    <tr><td>La basse cache le kick</td><td>Baisser la basse : ajouter <code>.gain(0.6)</code> à la fin.</td></tr>
+    <tr><td>La note est trop grave pour être entendue</td><td>Monter d'un étage : <code>c1</code> devient <code>c2</code>.</td></tr>
+  </table></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crée la musique de ton niveau</title>
+  <link rel="stylesheet" href="commun/style.css">
+  <style>
+    .seances { display: flex; flex-direction: column; gap: 12px; margin: 24px 0; }
+    .seances > * { display: block; background: var(--surface); border: 3px solid #000; border-left: 8px solid var(--accent); border-radius: 12px; padding: 16px 20px; color: var(--text); text-decoration: none; }
+    .seances > a:hover { background: #123078; }
+    .seances .studio-lien { border-left-color: var(--success); }
+  </style>
+</head>
+<body>
+<main>
+  <h1>🎧 Crée la musique de ton niveau</h1>
+  <p>6 séances pour composer ta propre chanson électronique avec du code.</p>
+  <nav class="seances">
+    <a class="studio-lien" href="studio.html"><strong>🎹 Le studio</strong><br>Tes chansons, pour composer quand tu veux</a>
+    <a href="seance_01/presentation.html"><strong>1. 🥁 Le beat</strong><br>Kick, clap, hi-hat et tempo</a>
+    <a href="seance_02/presentation.html"><strong>2. 🎸 La basse</strong><br>Notes graves et boucle de 4 notes</a>
+    <a href="seance_03/presentation.html"><strong>3. 🎵 La mélodie</strong><br>Gamme, question et réponse</a>
+    <a href="seance_04/presentation.html"><strong>4. ⚡ Le gros son</strong><br>Filtre, écho et arpège</a>
+    <a href="seance_05/presentation.html"><strong>5. 💥 Le drop</strong><br>Montée, silence, explosion</a>
+    <a href="seance_06/presentation.html"><strong>6. 🏆 Mon niveau</strong><br>Ta chanson complète</a>
+  </nav>
+  <details>
+    <summary class="muet">Pour papa : les fiches (avec les solutions)</summary>
+    <p><a href="seance_01/fiche_papa.html">Séance 1</a> · <a href="seance_02/fiche_papa.html">Séance 2</a> · <a href="seance_03/fiche_papa.html">Séance 3</a> · <a href="seance_04/fiche_papa.html">Séance 4</a> · <a href="seance_05/fiche_papa.html">Séance 5</a> · <a href="seance_06/fiche_papa.html">Séance 6</a></p>
+  </details>
+</main>
+</body>
+</html>

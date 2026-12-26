@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Séance 1 — Le beat</title>
+  <link rel="stylesheet" href="../commun/style.css">
+  <script src="https://unpkg.com/@strudel/repl@1.3.0"></script>
+  <script src="../commun/strudel-kit.js"></script>
+  <script src="../commun/seance.js"></script>
+</head>
+<body>
+
+<div id="progress-bar">
+  <a href="../index.html" class="back-btn">← Plan</a>
+  <a class="progress-item" href="#sec-0">Intro</a>
+  <a class="progress-item" href="#sec-1">1. Le kick</a>
+  <a class="progress-item" href="#sec-2">2. Les 3 sons</a>
+  <a class="progress-item" href="#sec-3">3. Ensemble</a>
+  <a class="progress-item" href="#sec-4">4. Plus vite</a>
+  <a class="progress-item" href="#sec-5">5. Le tempo</a>
+  <a class="progress-item" href="#sec-recette">🍳 Recette</a>
+  <a class="progress-item" href="#sec-6">Défis</a>
+  <a class="progress-item" href="#sec-7">Résumé</a>
+</div>
+
+<main>
+
+<!-- ═══════════ INTRO ═══════════ -->
+<div class="section" id="sec-0">
+  <h1>🥁 Séance 1 — Le beat</h1>
+
+  <div class="card">
+    <div class="label">Aujourd'hui</div>
+    <ul>
+      <li>Faire de la musique <strong>avec du code</strong></li>
+      <li>Connaître les <strong>3 sons</strong> d'un beat</li>
+      <li>Jouer plusieurs sons <strong>en même temps</strong></li>
+      <li>Créer <strong>ton premier beat</strong></li>
+    </ul>
+  </div>
+  <p class="muet">⏱ Environ 45 minutes · 🔊 Commence avec le volume bas</p>
+
+  <h3>🎯 Où on s'en va</h3>
+  <p>À la séance 6, tu vas avoir une chanson pour ton propre niveau. Voici un exemple :</p>
+  <div class="strudel" data-id="s1-demo" data-nom="Exemple de la séance 1"><pre>
+setcpm(140/4)
+
+$: sound("bd*4")
+$: sound("- cp - cp")
+$: sound("[- hh]*4")
+$: note("&lt;c2 c2 eb2 bb1>*8").sound("sawtooth").lpf(700)
+$: note("&lt;c4 eb4 g4 c5 bb4 g4 eb4 g4>*8").sound("square").gain(0.3)
+  </pre></div>
+  <div class="card papa">
+    <div class="label">🗣️ Explique à papa</div>
+    <ul>
+      <li>Combien de sons différents entends-tu ?</li>
+      <li>Quel son te donne envie de taper du pied ?</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ═══════════ 1. KICK ═══════════ -->
+<div class="section" id="sec-1">
+  <div class="section-header"><div class="section-number">1</div><h2>Le kick, le cœur du beat</h2></div>
+
+  <div class="strudel" data-id="s1-kick"><pre>sound("bd")</pre></div>
+
+  <h3>📦 Le cycle est une boîte</h3>
+  <div class="boites" data-pour="s1-kick"></div>
+  <p>Clique sur les exemples et regarde la boîte :</p>
+  <div class="puces">
+    <button class="puce" data-cible="s1-kick">sound("bd")</button>
+    <button class="puce" data-cible="s1-kick">sound("bd bd")</button>
+    <button class="puce" data-cible="s1-kick">sound("bd bd bd bd")</button>
+    <button class="puce" data-cible="s1-kick">sound("bd*4")</button>
+  </div>
+
+  <div class="card analogy">
+    <div class="label">Analogie — la pizza</div>
+    <div class="lignes">
+      <span>🍕 <strong>Le cycle</strong> → une pizza, toujours la même grandeur</span>
+      <span>🔪 <strong>Plus de sons</strong> → plus de pointes, plus petites</span>
+      <span>🔁 <strong>Fini ?</strong> → ça recommence tout seul</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="label">À retenir</div>
+    <ul>
+      <li><code>bd</code> = <em>bass drum</em>, le kick</li>
+      <li><code>bd*4</code> = <code>bd bd bd bd</code></li>
+    </ul>
+  </div>
+
+  <div class="quiz" data-bonne="2"
+       data-indice1="Compte les coups dans la boîte."
+       data-indice2="*8 veut dire : 8 fois dans le même cycle."
+       data-pourquoi="8 coups dans la même boîte, donc 2 fois plus vite que 4 coups.">
+    <h4>🤔 Lequel joue le plus vite ?</h4>
+    <div class="options">
+      <button type="button">sound("bd bd bd bd")</button>
+      <button type="button">sound("bd*4")</button>
+      <button type="button">sound("bd*8")</button>
+      <button type="button">sound("bd bd")</button>
+    </div>
+    <div class="retour" role="status"></div>
+  </div>
+</div>
+
+<!-- ═══════════ 2. LES 3 SONS ═══════════ -->
+<div class="section" id="sec-2">
+  <div class="section-header"><div class="section-number">2</div><h2>Les 3 sons d'un beat</h2></div>
+
+  <div class="defile"><table class="table">
+    <tr><th>Son</th><th>Nom</th><th>Dans ta bouche</th><th>Écoute</th></tr>
+    <tr><td><code>bd</code></td><td>Le kick</td><td>« boum »</td>
+      <td><button class="puce" data-cible="s1-sons">sound("bd*4")</button></td></tr>
+    <tr><td><code>cp</code></td><td>Le clap</td><td>« clac »</td>
+      <td><button class="puce" data-cible="s1-sons">sound("- cp - cp")</button></td></tr>
+    <tr><td><code>hh</code></td><td>Le hi-hat</td><td>« ts »</td>
+      <td><button class="puce" data-cible="s1-sons">sound("hh*8")</button></td></tr>
+  </table></div>
+
+  <div class="strudel" data-id="s1-sons"><pre>sound("bd cp bd cp")</pre></div>
+  <div class="boites" data-pour="s1-sons"></div>
+
+  <div class="card">
+    <div class="label">Le silence</div>
+    <ul>
+      <li><code>-</code> = une case vide</li>
+      <li>Le silence <strong>prend sa place</strong> dans la boîte</li>
+    </ul>
+  </div>
+
+  <h3>🎧 D'autres sons à essayer</h3>
+  <div class="puces">
+    <button class="puce" data-cible="s1-sons" data-code='sound("sd*2")'>sd : snare</button>
+    <button class="puce" data-cible="s1-sons" data-code='sound("oh*4")'>oh : hi-hat ouvert</button>
+    <button class="puce" data-cible="s1-sons" data-code='sound("rim*4")'>rim : bord du tambour</button>
+    <button class="puce" data-cible="s1-sons" data-code='sound("lt mt ht mt")'>lt mt ht : toms</button>
+    <button class="puce" data-cible="s1-sons" data-code='sound("cr - - -")'>cr : cymbale</button>
+  </div>
+</div>
+
+<!-- ═══════════ 3. ENSEMBLE ═══════════ -->
+<div class="section" id="sec-3">
+  <div class="section-header"><div class="section-number">3</div><h2>Tout jouer en même temps</h2></div>
+
+  <div class="strudel" data-id="s1-ensemble" data-nom="Beat à 3 pistes"><pre>
+$: sound("bd*4")
+$: sound("- cp - cp")
+$: sound("hh*8")
+  </pre></div>
+  <div class="boites" data-pour="s1-ensemble"></div>
+
+  <div class="card analogy">
+    <div class="label">Analogie — le groupe de musique</div>
+    <div class="lignes">
+      <span>🧑‍🎤 <code>$:</code> → un musicien</span>
+      <span>👥 <strong>3 lignes</strong> → 3 musiciens qui jouent ensemble</span>
+      <span>🤫 <code>_$:</code> → ce musicien se tait</span>
+    </div>
+  </div>
+
+  <div class="card outils">
+    <div class="label">🧪 Essaie</div>
+    <ol>
+      <li>Mets <code>_</code> devant un <code>$:</code>, puis clique sur « Mettre à jour ».</li>
+      <li>Enlève-le. Le musicien revient !</li>
+      <li>Pas besoin d'arrêter la musique : elle change <strong>pendant qu'elle joue</strong>.</li>
+    </ol>
+  </div>
+
+  <div class="card papa">
+    <div class="label">🗣️ Explique à papa</div>
+    <ul>
+      <li>Le clap joue en même temps que quels kicks ?</li>
+      <li>Qu'est-ce qui manque le plus : le kick, le clap ou le hi-hat ?</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ═══════════ 4. PLUS VITE ═══════════ -->
+<div class="section" id="sec-4">
+  <div class="section-header"><div class="section-number">4</div><h2>Une boîte dans une boîte</h2></div>
+
+  <div class="strudel" data-id="s1-groupe" data-nom="Beat avec des groupes"><pre>sound("bd [hh hh] cp [hh hh]")</pre></div>
+  <div class="boites" data-pour="s1-groupe"></div>
+  <div class="puces">
+    <button class="puce" data-cible="s1-groupe">sound("bd hh cp hh")</button>
+    <button class="puce" data-cible="s1-groupe">sound("bd [hh hh] cp [hh hh]")</button>
+    <button class="puce" data-cible="s1-groupe">sound("bd hh cp [hh hh hh hh]")</button>
+  </div>
+
+  <div class="card">
+    <div class="label">À retenir</div>
+    <ul>
+      <li><code>[hh hh]</code> = 2 sons dans <strong>une seule case</strong></li>
+      <li>Chaque <code>[</code> a besoin de son <code>]</code></li>
+    </ul>
+  </div>
+
+  <h3>⚡ Le truc de la musique électronique</h3>
+  <p>Le hi-hat joue <strong>entre</strong> les kicks : boum-ts, boum-ts, boum-ts…</p>
+  <div class="strudel" data-id="s1-electro" data-nom="Beat électro"><pre>
+$: sound("bd*4")
+$: sound("[- hh]*4")
+  </pre></div>
+  <div class="boites" data-pour="s1-electro"></div>
+
+  <div class="quiz" data-bonne="0"
+       data-indice1="Compte les cases du grand cycle, sans regarder dans les [ ]."
+       data-indice2="Un groupe [ ] prend une seule case : bd, puis [hh hh hh], puis cp."
+       data-pourquoi="Le groupe compte pour une seule case, même avec 3 sons dedans.">
+    <h4>🤔 Combien de cases dans <code>"bd [hh hh hh] cp"</code> ?</h4>
+    <div class="options">
+      <button type="button">3</button>
+      <button type="button">5</button>
+      <button type="button">4</button>
+      <button type="button">1</button>
+    </div>
+    <div class="retour" role="status"></div>
+  </div>
+</div>
+
+<!-- ═══════════ 5. TEMPO ═══════════ -->
+<div class="section" id="sec-5">
+  <div class="section-header"><div class="section-number">5</div><h2>Le tempo, la vitesse de la chanson</h2></div>
+
+  <div class="strudel" data-id="s1-tempo" data-nom="Beat rapide"><pre>
+setcpm(120/4)
+
+$: sound("bd*4")
+$: sound("- cp - cp")
+$: sound("[- hh]*4")
+  </pre></div>
+
+  <div class="puces">
+    <button class="puce" data-cible="s1-tempo" data-code='setcpm(80/4)
+
+$: sound("bd*4")
+$: sound("- cp - cp")
+$: sound("[- hh]*4")'>80 : lent</button>
+    <button class="puce" data-cible="s1-tempo" data-code='setcpm(120/4)
+
+$: sound("bd*4")
+$: sound("- cp - cp")
+$: sound("[- hh]*4")'>120 : normal</button>
+    <button class="puce" data-cible="s1-tempo" data-code='setcpm(140/4)
+
+$: sound("bd*4")
+$: sound("- cp - cp")
+$: sound("[- hh]*4")'>140 : rapide</button>
+    <button class="puce" data-cible="s1-tempo" data-code='setcpm(170/4)
+
+$: sound("bd*4")
+$: sound("- cp - cp")
+$: sound("[- hh]*4")'>170 : niveau démon 😈</button>
+  </div>
+
+  <div class="card">
+    <div class="label">À retenir</div>
+    <ul>
+      <li><code>120</code> = 120 kicks par minute</li>
+      <li><code>/4</code> = 4 kicks par cycle, on le laisse là</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ═══════════ RECETTE + DÉTECTIVE ═══════════ -->
+<div class="section" id="sec-recette">
+  <div class="section-header"><div class="section-number">🍳</div><h2>La recette du beat</h2></div>
+
+  <div class="card recette">
+    <div class="label">🍳 Recette 1 — le beat</div>
+    <ol>
+      <li><strong>Kick partout</strong> : <code>bd*4</code></li>
+      <li><strong>Clap sur 2 et 4</strong> : <code>- cp - cp</code></li>
+      <li><strong>Hi-hat entre les kicks</strong> : <code>[- hh]*4</code></li>
+      <li><strong>Une petite surprise</strong> : change une seule chose</li>
+    </ol>
+  </div>
+
+  <div class="card detective">
+    <div class="label">🕵️ Détective — 3 minutes</div>
+    <p>Choisis une chanson de Geometry Dash que tu aimes. On va la garder pour toutes les séances.</p>
+    <p style="margin:12px 0"><input class="champ" data-garde="chanson-detective" placeholder="Nom de ta chanson" aria-label="Nom de ta chanson"></p>
+    <ul>
+      <li>Entends-tu le kick ? Joue-t-il partout ?</li>
+      <li>Entends-tu un « clac » sur 2 et 4 ?</li>
+      <li>Est-ce plus vite ou plus lent que ton beat ?</li>
+    </ul>
+    <div class="tape">
+      <button class="btn jouer" type="button">👇 Tape avec le kick</button>
+      <output>Trouve le tempo</output>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ 6. DÉFIS ═══════════ -->
+<div class="section" id="sec-6">
+  <div class="section-header"><div class="section-number">🎮</div><h2>À toi de jouer !</h2></div>
+  <p class="muet">💡 Bloqué ? « ↶ Annuler », « ⏪ Version qui jouait » et « 🔄 Code de départ » sont là pour ça.</p>
+
+  <h3>🧩 Défi 1 — Complète le beat</h3>
+  <div class="strudel" data-id="s1-defi1" data-nom="Mon beat du défi 1"><pre>
+setcpm(130/4)
+
+// TODO 1 : le kick
+$: sound("bd")
+
+// TODO 2 : le clap
+$: sound("- cp - -")
+
+// TODO 3 : le hi-hat
+$: sound("hh")
+  </pre></div>
+  <div class="boites" data-pour="s1-defi1"></div>
+
+  <div class="card outils">
+    <div class="label">🧰 Boîte à outils</div>
+    <ol>
+      <li><strong>TODO 1.</strong> Écris <code>bd*4</code> à la place de <code>bd</code>.
+        <br><span class="muet">▶ Écoute : 4 « boum » bien égaux.</span></li>
+      <li><strong>TODO 2.</strong> Change le <strong>dernier</strong> silence en <code>cp</code>.
+        <br><span class="muet">▶ Écoute : boum-clac, boum-clac.</span></li>
+      <li><strong>TODO 3.</strong> Fais jouer <code>hh</code> 8 fois. Regarde ton TODO 1 !
+        <br><span class="muet">▶ Écoute : des « ts » rapides et réguliers.</span></li>
+    </ol>
+  </div>
+
+  <h3>🔧 Défi 2 — Répare les beats brisés</h3>
+  <p><strong>A.</strong> Le kick doit jouer 4 fois. Il en manque un !</p>
+  <div class="strudel" data-id="s1-brise-a"><pre>
+$: sound("bd bd bd")
+$: sound("hh*4")
+  </pre></div>
+  <div class="boites" data-pour="s1-brise-a"></div>
+
+  <p><strong>B.</strong> On entend le kick, mais pas le clap. Lis le message !</p>
+  <div class="strudel" data-id="s1-brise-b"><pre>
+$: sound("bd*4")
+$: sound("- cpp - cpp")
+  </pre></div>
+
+  <p><strong>C.</strong> Rien ne joue. Il manque un seul caractère.</p>
+  <div class="strudel" data-id="s1-brise-c"><pre>
+$: sound("bd*4")
+$: sound("[- hh*4")
+  </pre></div>
+
+  <h3>🚀 Défi 3 — Ton beat à toi</h3>
+  <div class="card">
+    <div class="label">Les règles</div>
+    <ul>
+      <li>Au moins <strong>3 lignes</strong> <code>$:</code></li>
+      <li>Au moins un silence <code>-</code></li>
+      <li>Au moins un groupe <code>[ ]</code></li>
+      <li>Ton tempo préféré</li>
+      <li>Une petite surprise 🍳</li>
+    </ul>
+  </div>
+  <div class="strudel" data-id="s1-libre" data-nom="Mon premier beat"><pre>
+setcpm(130/4)
+
+$: sound("bd*4")
+  </pre></div>
+  <div class="boites" data-pour="s1-libre"></div>
+
+  <div class="card outils">
+    <div class="label">⭐ Bonus — change de batterie</div>
+    <p>Ajoute <code>.bank("RolandTR909")</code> à la fin d'une ligne :</p>
+    <div class="puces">
+      <button class="puce" data-cible="s1-libre" data-code='setcpm(130/4)
+
+$: sound("bd*4").bank("RolandTR909")
+$: sound("- cp - cp").bank("RolandTR909")
+$: sound("[- oh]*4").bank("RolandTR909")'>RolandTR909 : club</button>
+      <button class="puce" data-cible="s1-libre" data-code='setcpm(130/4)
+
+$: sound("bd*4").bank("RolandTR808")
+$: sound("- cp - cp").bank("RolandTR808")
+$: sound("[- oh]*4").bank("RolandTR808")'>RolandTR808 : hip-hop</button>
+    </div>
+    <p class="muet">L'exemple remplace ton code. Pour le retrouver : « ↶ Annuler ».</p>
+  </div>
+
+  <div class="card success">
+    <div class="label">🎹 Garde ton beat !</div>
+    <p>Clique sur « Garder dans le studio ». On va lui ajouter une basse à la séance 2.</p>
+    <p><a href="../studio.html">Ouvrir le studio →</a></p>
+  </div>
+</div>
+
+<!-- ═══════════ RÉSUMÉ ═══════════ -->
+<div class="section" id="sec-7">
+  <div class="section-header"><div class="section-number">🏁</div><h2>Résumé</h2></div>
+
+  <div class="defile"><table class="table">
+    <tr><th>Code</th><th>Ce que ça fait</th></tr>
+    <tr><td><code>sound("bd")</code></td><td>Joue un son</td></tr>
+    <tr><td><code>bd cp hh</code></td><td>Kick, clap, hi-hat</td></tr>
+    <tr><td><code>-</code></td><td>Un silence</td></tr>
+    <tr><td><code>bd*4</code></td><td>4 fois dans la même case</td></tr>
+    <tr><td><code>[hh hh]</code></td><td>Un groupe dans une seule case</td></tr>
+    <tr><td><code>$:</code></td><td>Un musicien de plus</td></tr>
+    <tr><td><code>_$:</code></td><td>Ce musicien se tait</td></tr>
+    <tr><td><code>setcpm(120/4)</code></td><td>La vitesse : 120 kicks par minute</td></tr>
+  </table></div>
+
+  <h3>✅ Vérifie avec tes oreilles</h3>
+  <ul class="checklist">
+    <li><label><input type="checkbox"> J'entends 4 kicks réguliers.</label></li>
+    <li><label><input type="checkbox"> Mon clap joue sur les coups 2 et 4.</label></li>
+    <li><label><input type="checkbox"> J'ai au moins 3 sons en même temps.</label></li>
+    <li><label><input type="checkbox"> Mon beat est gardé dans le studio.</label></li>
+  </ul>
+
+  <div class="card">
+    <div class="label">La prochaine fois</div>
+    <p>🎸 <strong>La basse</strong> : des notes graves pour faire vibrer ton beat.</p>
+  </div>
+</div>
+
+</main>
+</body>
+</html>

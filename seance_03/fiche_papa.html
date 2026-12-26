@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fiche papa — Séance 3</title>
+  <link rel="stylesheet" href="../commun/style.css">
+</head>
+<body>
+<div id="progress-bar"><a href="../index.html" class="back-btn">← Plan</a><strong>Fiche papa — contient les solutions</strong></div>
+<main>
+  <h1>Fiche papa — Séance 3, la mélodie</h1>
+  <div class="card">
+    <div class="label">L'idée en 30 secondes</div>
+    <p>Une bonne mélodie est courte, répétée, et change un peu à la fin. Avec une gamme, Adam ne peut presque pas se tromper de note. Il peut donc se concentrer sur l'idée.</p>
+  </div>
+  <h2>Les mots à connaître</h2>
+  <div class="defile"><table class="table">
+    <tr><th>Mot</th><th>En clair</th><th>Parallèle avec le code</th></tr>
+    <tr><td>Gamme</td><td>Une sélection de 7 notes qui vont bien ensemble</td><td>Une liste de valeurs permises</td></tr>
+    <tr><td>Degré</td><td>La position dans la gamme : 0, 1, 2…</td><td>L'index dans la liste</td></tr>
+    <tr><td>Mineur / majeur</td><td>Couleur plutôt sérieuse / plutôt joyeuse</td><td>Deux listes différentes</td></tr>
+    <tr><td>Motif</td><td>La petite idée qu'on répète</td><td>Une fonction qu'on rappelle</td></tr>
+    <tr><td>Question / réponse</td><td>Deux phrases presque pareilles, avec une fin différente</td><td>Même fonction, autre paramètre</td></tr>
+  </table></div>
+  <h2>Déroulement, environ 45 min</h2>
+  <div class="defile"><table class="table">
+    <tr><th>Durée</th><th>Section</th><th>Quoi faire</th></tr>
+    <tr><td>3 min</td><td>Intro</td><td>Faire chanter la mélodie, même faux.</td></tr>
+    <tr><td>7 min</td><td>1. La gamme</td><td>Monter et descendre un vrai escalier, si possible.</td></tr>
+    <tr><td>4 min</td><td>2. Le rythme</td><td>Taper le rythme dans ses mains.</td></tr>
+    <tr><td>6 min</td><td>3. Question et réponse</td><td>Parler ainsi : « Tu viens jouer ? — Oui, j'arrive. »</td></tr>
+    <tr><td>4 min</td><td>Recette et Détective</td><td>Fredonner la mélodie de sa chanson.</td></tr>
+    <tr><td>21 min</td><td>Défis</td><td>Le dé débloque presque toujours une idée.</td></tr>
+  </table></div>
+  <h2>Quoi écouter</h2>
+  <div class="card ">
+    <div class="label">Avec tes oreilles</div>
+    <ul>
+      <li><strong>Peut-on la chanter ?</strong> C'est le meilleur test. Si toi, tu peux la fredonner après la séance, elle est réussie.</li>
+      <li><strong>Le retour au 0 :</strong> la fin doit sembler reposée.</li>
+      <li><strong>Trop de notes :</strong> c'est l'erreur classique. Enlève-en la moitié et réécoute.</li>
+    </ul>
+  </div>
+  <h2>Solutions</h2>
+  <h3>Défi 1</h3>
+  <pre class="code-block">$: n("&lt;[0 2 - 2 4 5 4 2] [0 2 4 2 4 5 4 0]&gt;").scale("c4:minor").sound("square").gain(0.4)</pre>
+  <h3>Défi 2</h3>
+  <p><code>22</code> devient <code>2</code>, ou <code>0</code> pour finir à la maison.</p>
+  <h3>Défi 4, un exemple</h3>
+  <pre class="code-block">$: n("&lt;[0 - 2 4 - 4 2 -] [0 - 2 4 - 2 0 -]&gt;").scale("c4:minor").sound("square").gain(0.4)</pre>
+  <h2>Pièges probables</h2>
+  <div class="defile"><table class="table">
+    <tr><th>Ce qui arrive</th><th>Quoi faire</th></tr>
+    <tr><td>La mélodie sonne faux avec la basse</td><td>La basse doit utiliser les mêmes notes : <code>c</code>, <code>d</code>, <code>eb</code>, <code>f</code>, <code>g</code>, <code>ab</code>, <code>bb</code>. Avec la boucle C de la séance 2 (<code>a</code>), choisir <code>c4:major</code> et tout changer pour les notes sans <code>b</code>.</td></tr>
+    <tr><td>Adam mélange <code>n</code> et <code>note</code></td><td><code>note("c4")</code> : une lettre. <code>n("0").scale(…)</code> : une marche.</td></tr>
+    <tr><td>La mélodie est trop forte</td><td>Baisser <code>.gain(0.4)</code> à <code>0.2</code>.</td></tr>
+    <tr><td>Le dessin prend trop de place</td><td>Enlever <code>._punchcard()</code>.</td></tr>
+  </table></div>
+</main>
+</body>
+</html>

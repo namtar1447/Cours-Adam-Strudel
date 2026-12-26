@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fiche papa — Séance 5</title>
+  <link rel="stylesheet" href="../commun/style.css">
+</head>
+<body>
+<div id="progress-bar"><a href="../index.html" class="back-btn">← Plan</a><strong>Fiche papa — contient les solutions</strong></div>
+<main>
+  <h1>Fiche papa — Séance 5, le drop</h1>
+  <div class="card">
+    <div class="label">L'idée en 30 secondes</div>
+    <p>Un drop, c'est une promesse tenue. On enlève le kick, on fait monter la tension, on coupe tout une fraction de seconde, puis tout revient. Ce n'est pas le volume qui compte, c'est le contraste.</p>
+  </div>
+  <h2>Les mots à connaître</h2>
+  <div class="defile"><table class="table">
+    <tr><th>Mot</th><th>En clair</th><th>Parallèle avec le code</th></tr>
+    <tr><td>Tension / relâche</td><td>Faire attendre, puis récompenser</td><td>Charger, puis exécuter</td></tr>
+    <tr><td>Montée (build-up)</td><td>Le passage avant le drop</td><td>Une boucle dont le délai raccourcit</td></tr>
+    <tr><td>Roulement</td><td>Une caisse claire de plus en plus rapide</td><td>4, 8, 16 coups par cycle</td></tr>
+    <tr><td><code>stack</code></td><td>Superposer</td><td><code>Promise.all</code> : tout en même temps</td></tr>
+    <tr><td><code>arrange</code></td><td>Enchaîner</td><td><code>await</code> l'un après l'autre</td></tr>
+    <tr><td>Multiples de 4</td><td>Les parties durent 4, 8 ou 16 cycles</td><td>Une convention très répandue</td></tr>
+  </table></div>
+  <h2>Déroulement, environ 45 min</h2>
+  <div class="defile"><table class="table">
+    <tr><th>Durée</th><th>Section</th><th>Quoi faire</th></tr>
+    <tr><td>3 min</td><td>Intro</td><td>Yeux fermés, main levée au bon moment.</td></tr>
+    <tr><td>7 min</td><td>1. Les variables</td><td>Faire le lien avec Python. C'est la section la plus « code ».</td></tr>
+    <tr><td>4 min</td><td>2. La montée</td><td>Écouter chaque ingrédient séparément.</td></tr>
+    <tr><td>3 min</td><td>3. Le silence</td><td>Comparer les deux boutons.</td></tr>
+    <tr><td>5 min</td><td>4. Arrange</td><td>Regarder le plan se redessiner.</td></tr>
+    <tr><td>4 min</td><td>Recette et Détective</td><td>Chercher le moment exact du drop.</td></tr>
+    <tr><td>19 min</td><td>Défis</td><td>Le défi 3 demande ton aide pour copier les lignes.</td></tr>
+  </table></div>
+  <h2>Quoi écouter</h2>
+  <div class="card ">
+    <div class="label">Avec tes oreilles</div>
+    <ul>
+      <li><strong>Le frisson :</strong> si tu anticipes le drop, la montée marche.</li>
+      <li><strong>Un drop décevant ?</strong> Ne monte pas le volume du drop : enlève des sons dans la montée.</li>
+      <li><strong>Le silence :</strong> une demi-case suffit. Trop long, l'énergie tombe.</li>
+    </ul>
+  </div>
+  <h2>Solutions</h2>
+  <h3>Défi 1</h3>
+  <pre class="code-block">setcpm(130/4)
+
+const beat = stack(
+  sound("bd*4"),
+  sound("- cp - cp"),
+  sound("[- hh]*4")
+)
+const basse = note("&lt;c2*8 ab1*8 eb2*8 bb1*8&gt;").sound("sawtooth").lpf(600)
+const melodie = n("&lt;[0 2 4 4 5 4 2 4] [0 2 4 4 5 4 2 0]&gt;").scale("c4:minor").sound("supersaw").lpf(3000).gain(0.4)
+
+const montee = sound("&lt;sd*4 sd*4 sd*8 [sd*8 -]&gt;").gain(0.5)
+const drop = stack(beat, basse, melodie)
+
+$: arrange(
+  [4, montee],
+  [8, drop]
+)</pre>
+  <h3>Défi 2</h3>
+  <p><code>base</code> devient <code>basse</code>.</p>
+  <h3>Défi 3, transformer une ligne en variable</h3>
+  <pre class="code-block">// Dans sa chanson :
+$: note("&lt;c2*8 ab1*8&gt;").sound("sawtooth").lpf(600)
+
+// Dans la séance 5 : enlever $: et donner un nom
+const basse = note("&lt;c2*8 ab1*8&gt;").sound("sawtooth").lpf(600)</pre>
+  <h2>Pièges probables</h2>
+  <div class="defile"><table class="table">
+    <tr><th>Ce qui arrive</th><th>Quoi faire</th></tr>
+    <tr><td>« Il manque peut-être une parenthèse »</td><td>Souvent une virgule oubliée entre deux sons dans <code>stack</code> ou <code>arrange</code>.</td></tr>
+    <tr><td>Il reste un <code>$:</code> dans une variable</td><td>L'enlever. Un seul <code>$:</code> suffit, devant <code>arrange</code>.</td></tr>
+    <tr><td>On n'entend pas le changement tout de suite</td><td>Le morceau continue là où il est rendu. Faire « Stop », puis « Jouer » pour repartir du début.</td></tr>
+    <tr><td>Un accent dans un nom</td><td><code>montée</code> fonctionne aussi, mais il faut l'écrire partout pareil.</td></tr>
+  </table></div>
+</main>
+</body>
+</html>

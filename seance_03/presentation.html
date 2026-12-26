@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Séance 3 — La mélodie</title>
+  <link rel="stylesheet" href="../commun/style.css">
+  <script src="https://unpkg.com/@strudel/repl@1.3.0"></script>
+  <script src="../commun/strudel-kit.js"></script>
+  <script src="../commun/seance.js"></script>
+</head>
+<body>
+
+<div id="progress-bar">
+  <a href="../index.html" class="back-btn">← Plan</a>
+  <a class="progress-item" href="#sec-0">Intro</a>
+  <a class="progress-item" href="#sec-1">1. La gamme</a>
+  <a class="progress-item" href="#sec-2">2. Le rythme</a>
+  <a class="progress-item" href="#sec-3">3. Question</a>
+  <a class="progress-item" href="#sec-4">Recette</a>
+  <a class="progress-item" href="#sec-5">Défis</a>
+  <a class="progress-item" href="#sec-6">Résumé</a>
+</div>
+
+<main>
+
+<div class="section" id="sec-0">
+  <h1>🎵 Séance 3 — La mélodie</h1>
+  <div class="card ">
+    <div class="label">Aujourd'hui</div>
+    <ul>
+      <li>Comprendre une <strong>gamme</strong></li>
+      <li>Créer un <strong>petit air</strong> facile à retenir</li>
+      <li>Le <strong>répéter</strong> et changer la fin</li>
+      <li>Ajouter ta mélodie à ta chanson</li>
+    </ul>
+  </div>
+  <p class="muet">⏱ Environ 45 minutes · 🎧 Avec des écouteurs, on entend mieux les sons graves</p>
+  <h3>🎯 Où on s'en va</h3>
+  <div class="strudel" data-id="s3-demo" data-nom="Exemple de la séance 3"><pre>
+setcpm(130/4)
+
+$: sound("bd*4")
+$: sound("- cp - cp")
+$: sound("[- hh]*4")
+$: note("&lt;c2*8 ab1*8 eb2*8 bb1*8&gt;").sound("sawtooth").lpf(600)
+$: n("&lt;[0 2 4 4 5 4 2 4] [0 2 4 4 5 4 2 0]&gt;").scale("c4:minor").sound("square").gain(0.4)
+  </pre></div>
+  <div class="card papa">
+    <div class="label">🗣️ Explique à papa</div>
+    <ul>
+      <li>Peux-tu chanter la mélodie après l'avoir entendue 2 fois ?</li>
+      <li>Quelle partie change à la fin ?</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ═══════════ LA GAMME, UN ESCALIER ═══════════ -->
+<div class="section" id="sec-1">
+  <div class="section-header"><div class="section-number">1</div><h2>La gamme, un escalier</h2></div>
+  <div class="strudel" data-id="s3-gamme"><pre>
+n("0 1 2 3 4 5 6 7").scale("c4:minor").sound("square").gain(0.4)._punchcard()
+  </pre></div>
+  <div class="puces">
+    <button class="puce" data-cible="s3-gamme" data-code="n(&quot;0 1 2 3 4 5 6 7&quot;).scale(&quot;c4:minor&quot;).sound(&quot;square&quot;).gain(0.4)._punchcard()">Monter</button>
+    <button class="puce" data-cible="s3-gamme" data-code="n(&quot;7 6 5 4 3 2 1 0&quot;).scale(&quot;c4:minor&quot;).sound(&quot;square&quot;).gain(0.4)._punchcard()">Descendre</button>
+    <button class="puce" data-cible="s3-gamme" data-code="n(&quot;0 2 4 7 4 2 0 -&quot;).scale(&quot;c4:minor&quot;).sound(&quot;square&quot;).gain(0.4)._punchcard()">Sauter</button>
+  </div>
+  <div class="card analogy">
+    <div class="label">Analogie — l'escalier</div>
+    <div class="lignes">
+      <span>🪜 <strong>La gamme</strong> → un escalier de notes qui vont bien ensemble</span>
+      <span>0️⃣ <strong>Le 0</strong> → la première marche, la maison</span>
+      <span>🎲 <strong>N'importe quel chiffre</strong> → ça sonne bien !</span>
+    </div>
+  </div>
+  <h3>🎭 Changer d'escalier</h3>
+  <div class="puces">
+    <button class="puce" data-cible="s3-gamme" data-code="n(&quot;0 2 4 7 4 2 0 -&quot;).scale(&quot;c4:minor&quot;).sound(&quot;square&quot;).gain(0.4)._punchcard()">minor : sérieux, mystérieux</button>
+    <button class="puce" data-cible="s3-gamme" data-code="n(&quot;0 2 4 7 4 2 0 -&quot;).scale(&quot;c4:major&quot;).sound(&quot;square&quot;).gain(0.4)._punchcard()">major : joyeux</button>
+  </div>
+  <div class="quiz" data-bonne="1" data-indice1="La gamme choisit les bonnes notes pour toi." data-indice2="Toutes les marches de l&#x27;escalier sont de bonnes notes." data-pourquoi="La gamme garde seulement des notes qui vont bien ensemble.">
+    <h4>🤔 Tu écris <code>n("0 3 5")</code> avec une gamme. Que va-t-il arriver ?</h4>
+    <div class="options">
+      <button type="button">Ça va sonner faux</button>
+      <button type="button">Les notes vont bien aller ensemble</button>
+      <button type="button">Il y aura une erreur</button>
+    </div>
+    <div class="retour" role="status"></div>
+  </div>
+</div>
+
+<!-- ═══════════ LAISSE DES TROUS ═══════════ -->
+<div class="section" id="sec-2">
+  <div class="section-header"><div class="section-number">2</div><h2>Laisse des trous</h2></div>
+  <div class="strudel" data-id="s3-rythme"><pre>
+n("0 0 2 0 4 4 2 0").scale("c4:minor").sound("square").gain(0.4)
+  </pre></div>
+  <div class="puces">
+    <button class="puce" data-cible="s3-rythme" data-code="n(&quot;0 0 2 0 4 4 2 0&quot;).scale(&quot;c4:minor&quot;).sound(&quot;square&quot;).gain(0.4)">Sans trous</button>
+    <button class="puce" data-cible="s3-rythme" data-code="n(&quot;0 - 2 0 - 4 2 -&quot;).scale(&quot;c4:minor&quot;).sound(&quot;square&quot;).gain(0.4)">Avec des trous</button>
+    <button class="puce" data-cible="s3-rythme" data-code="n(&quot;0 - 2 [4 2] 0 - 4 -&quot;).scale(&quot;c4:minor&quot;).sound(&quot;square&quot;).gain(0.4)">Avec un groupe</button>
+  </div>
+  <div class="card ">
+    <div class="label">À retenir</div>
+    <ul>
+      <li>Une mélodie doit <strong>respirer</strong>, comme quand on parle</li>
+      <li>Le silence <code>-</code> aide à retenir l'air</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ═══════════ QUESTION ET RÉPONSE ═══════════ -->
+<div class="section" id="sec-3">
+  <div class="section-header"><div class="section-number">3</div><h2>Question et réponse</h2></div>
+  <div class="strudel" data-id="s3-question"><pre>
+n("&lt;[0 2 4 4 5 4 2 4] [0 2 4 4 5 4 2 0]&gt;").scale("c4:minor").sound("square").gain(0.4)
+  </pre></div>
+  <div class="puces">
+    <button class="puce" data-cible="s3-question" data-code="n(&quot;0 2 4 4 5 4 2 4&quot;).scale(&quot;c4:minor&quot;).sound(&quot;square&quot;).gain(0.4)">❓ La question</button>
+    <button class="puce" data-cible="s3-question" data-code="n(&quot;0 2 4 4 5 4 2 0&quot;).scale(&quot;c4:minor&quot;).sound(&quot;square&quot;).gain(0.4)">❗ La réponse</button>
+    <button class="puce" data-cible="s3-question" data-code="n(&quot;&lt;[0 2 4 4 5 4 2 4] [0 2 4 4 5 4 2 0]&gt;&quot;).scale(&quot;c4:minor&quot;).sound(&quot;square&quot;).gain(0.4)">Les deux</button>
+  </div>
+  <div class="card analogy">
+    <div class="label">Analogie — une conversation</div>
+    <div class="lignes">
+      <span>❓ <strong>Question</strong> → la fin reste en l'air</span>
+      <span>❗ <strong>Réponse</strong> → la fin revient à <code>0</code>, la maison</span>
+    </div>
+  </div>
+  <div class="quiz" data-bonne="3" data-indice1="Regarde le dernier chiffre." data-indice2="Une réponse revient à la maison." data-pourquoi="Elle finit par 0 : elle rentre à la maison.">
+    <h4>🤔 Laquelle ressemble le plus à une réponse ?</h4>
+    <div class="options">
+      <button type="button">0 2 4 5</button>
+      <button type="button">4 5 4 2</button>
+      <button type="button">0 2 4 7</button>
+      <button type="button">4 2 1 0</button>
+    </div>
+    <div class="retour" role="status"></div>
+  </div>
+</div>
+
+<!-- ═══════════ LA RECETTE DE LA MÉLODIE ═══════════ -->
+<div class="section" id="sec-4">
+  <div class="section-header"><div class="section-number">🍳</div><h2>La recette de la mélodie</h2></div>
+  <div class="card recette">
+    <div class="label">🍳 Recette 3 — la mélodie</div>
+    <ol>
+      <li>Invente une <strong>petite idée</strong> de 3 ou 4 notes</li>
+      <li><strong>Répète-la</strong></li>
+      <li><strong>Change la fin</strong> : question, puis réponse</li>
+      <li>Laisse des <strong>trous</strong></li>
+      <li><strong>Chante-la</strong>. Trop difficile ? Enlève des notes !</li>
+    </ol>
+  </div>
+  <div class="card detective">
+    <div class="label">🕵️ Détective — 3 minutes</div>
+    <p style="margin-bottom:12px">Ta chanson : <input class="champ" data-garde="chanson-detective" placeholder="Nom de ta chanson" aria-label="Nom de ta chanson"></p>
+    <ul>
+      <li>Chante la mélodie. Combien de notes dans la petite idée ?</li>
+      <li>Combien de fois est-elle répétée ?</li>
+      <li>Quand change-t-elle un peu ?</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ═══════════ À TOI DE JOUER ! ═══════════ -->
+<div class="section" id="sec-5">
+  <div class="section-header"><div class="section-number">🎮</div><h2>À toi de jouer !</h2></div>
+  <h3>🧩 Défi 1 — Termine la réponse</h3>
+  <div class="strudel" data-id="s3-defi1" data-nom="Ma mélodie du défi 1"><pre>
+setcpm(130/4)
+
+$: sound("bd*4")
+$: sound("- cp - cp")
+$: sound("[- hh]*4")
+$: note("&lt;c2*8 ab1*8 eb2*8 bb1*8&gt;").sound("sawtooth").lpf(600)
+
+// TODO 1 : la réponse doit finir à la maison
+// TODO 2 : change un chiffre en silence dans la question
+$: n("&lt;[0 2 4 2 4 5 4 2] [0 2 4 2 4 5 4 5]&gt;").scale("c4:minor").sound("square").gain(0.4)
+  </pre></div>
+  <div class="card outils">
+    <div class="label">🧰 Boîte à outils</div>
+    <ol>
+      <li><strong>TODO 1.</strong> Change le <strong>dernier</strong> chiffre pour <code>0</code>.
+        <br><span class="muet">▶ Écoute : la mélodie est finie, elle se repose.</span></li>
+      <li><strong>TODO 2.</strong> Dans les premiers <code>[ ]</code>, remplace un chiffre par <code>-</code>.
+        <br><span class="muet">▶ Écoute : un petit trou, l'air respire.</span></li>
+    </ol>
+  </div>
+  <h3>🔧 Défi 2 — Répare la mélodie</h3>
+  <p>Une note saute beaucoup trop haut. Trouve-la et ramène-la avec les autres.</p>
+  <div class="strudel" data-id="s3-brise"><pre>
+n("&lt;[0 2 4 2] [0 2 4 22]&gt;").scale("c4:minor").sound("square").gain(0.4)
+  </pre></div>
+  <h3>🎲 Défi 3 — La machine à idées</h3>
+  <p>Lance un dé 4 fois. Écris les 4 chiffres. Écoute. Garde l'idée si tu l'aimes !</p>
+  <div class="strudel" data-id="s3-de"><pre>
+n("1 1 1 1").scale("c4:minor").sound("square").gain(0.4)
+  </pre></div>
+  <h3>🚀 Défi 4 — La mélodie de ta chanson</h3>
+  <div class="card ">
+    <div class="label">Les règles</div>
+    <ul>
+      <li>Une petite idée, répétée</li>
+      <li>Une question et une réponse</li>
+      <li>Au moins un trou</li>
+      <li>Tu peux la chanter</li>
+    </ul>
+  </div>
+  <div class="strudel" data-id="s3-libre" data-nom="Ma chanson, étape 3" data-reprendre><pre>
+setcpm(130/4)
+
+$: sound("bd*4")
+$: sound("- cp - cp")
+$: sound("[- hh]*4")
+$: note("&lt;c2*8 ab1*8 eb2*8 bb1*8&gt;").sound("sawtooth").lpf(600)
+$: n("&lt;[0 - 2 -] [0 - 2 -]&gt;").scale("c4:minor").sound("square").gain(0.4)
+  </pre></div>
+  <div class="card success">
+    <div class="label">🎹 Garde ta chanson !</div>
+    <p>Clique sur « Garder dans le studio ». À la séance 4, on va lui donner un gros son.</p>
+    <p><a href="../studio.html">Ouvrir le studio →</a></p>
+  </div>
+</div>
+
+<!-- ═══════════ RÉSUMÉ ═══════════ -->
+<div class="section" id="sec-6">
+  <div class="section-header"><div class="section-number">🏁</div><h2>Résumé</h2></div>
+  <div class="defile"><table class="table">
+    <tr><th>Code</th><th>Ce que ça fait</th></tr>
+    <tr><td><code>n("0 2 4")</code></td><td>Les marches de l'escalier</td></tr>
+    <tr><td><code>.scale("c4:minor")</code></td><td>Choisit l'escalier</td></tr>
+    <tr><td><code>minor</code> / <code>major</code></td><td>Sérieux / joyeux</td></tr>
+    <tr><td><code>&lt;[…] […]&gt;</code></td><td>Question, puis réponse</td></tr>
+    <tr><td><code>.gain(0.4)</code></td><td>Le volume, de 0 à 1</td></tr>
+    <tr><td><code>._punchcard()</code></td><td>Dessine les notes</td></tr>
+  </table></div>
+  <h3>✅ Vérifie avec tes oreilles</h3>
+  <ul class="checklist">
+    <li><label><input type="checkbox"> Je peux chanter ma mélodie.</label></li>
+    <li><label><input type="checkbox"> La réponse finit à la maison.</label></li>
+    <li><label><input type="checkbox"> Il y a au moins un trou.</label></li>
+  </ul>
+  <div class="card">
+    <div class="label">La prochaine fois</div>
+    <p>⚡ <strong>Le gros son</strong> : filtres, échos et synthés.</p>
+  </div>
+</div>
+
+</main>
+</body>
+</html>

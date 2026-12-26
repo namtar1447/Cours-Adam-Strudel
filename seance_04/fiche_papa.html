@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fiche papa — Séance 4</title>
+  <link rel="stylesheet" href="../commun/style.css">
+</head>
+<body>
+<div id="progress-bar"><a href="../index.html" class="back-btn">← Plan</a><strong>Fiche papa — contient les solutions</strong></div>
+<main>
+  <h1>Fiche papa — Séance 4, le gros son</h1>
+  <div class="card">
+    <div class="label">L'idée en 30 secondes</div>
+    <p>Les notes ne changent plus : on change leur couleur. Le filtre est l'effet le plus important de la musique électronique. La deuxième clé : chaque son occupe son étage, sinon tout se mélange.</p>
+  </div>
+  <h2>Les mots à connaître</h2>
+  <div class="defile"><table class="table">
+    <tr><th>Mot</th><th>En clair</th><th>Parallèle avec le code</th></tr>
+    <tr><td>Filtre passe-bas <code>lpf</code></td><td>Laisse passer le grave et coupe l'aigu au-dessus d'une fréquence</td><td>Un <code>filter(f =&gt; f &lt; 600)</code> sur les fréquences</td></tr>
+    <tr><td>Delay</td><td>Un écho qui répète le son</td><td>Un <code>setTimeout</code> de plus en plus faible</td></tr>
+    <tr><td>Reverb <code>room</code></td><td>Le son d'une grande pièce</td><td>Des milliers de petits échos</td></tr>
+    <tr><td>Arpège</td><td>Les notes d'un accord jouées une à la fois</td><td>Parcourir un tableau très vite</td></tr>
+    <tr><td>Mixage</td><td>Équilibrer les volumes</td><td>Répartir l'espace entre les éléments</td></tr>
+  </table></div>
+  <h2>Déroulement, environ 45 min</h2>
+  <div class="defile"><table class="table">
+    <tr><th>Durée</th><th>Section</th><th>Quoi faire</th></tr>
+    <tr><td>3 min</td><td>Intro</td><td>Boutons « Avant » et « Après ».</td></tr>
+    <tr><td>8 min</td><td>1. Le filtre</td><td>Laisser Adam jouer longtemps avec le curseur.</td></tr>
+    <tr><td>4 min</td><td>2. L'espace</td><td>Comparer avec la salle de bain et le placard.</td></tr>
+    <tr><td>4 min</td><td>3. L'arpège</td><td>Il va probablement reconnaître le style tout de suite.</td></tr>
+    <tr><td>3 min</td><td>4. Les rôles</td><td>Montrer l'étage avec la main : bas, milieu, haut.</td></tr>
+    <tr><td>4 min</td><td>Recette et Détective</td><td>Chercher un son par étage.</td></tr>
+    <tr><td>19 min</td><td>Défis</td><td>Lui rappeler : une chose à la fois.</td></tr>
+  </table></div>
+  <h2>Quoi écouter</h2>
+  <div class="card ">
+    <div class="label">Avec tes oreilles</div>
+    <ul>
+      <li><strong>Le filtre qui s'ouvre</strong> donne une impression de montée. C'est la clé de la séance 5.</li>
+      <li><strong>Trop d'écho :</strong> si on ne distingue plus les notes, on baisse.</li>
+      <li><strong>Le test du volume bas :</strong> baisse le son de l'ordi. On doit encore entendre le kick et la mélodie.</li>
+    </ul>
+  </div>
+  <h2>Solutions</h2>
+  <h3>Défi 1</h3>
+  <pre class="code-block">$: note("&lt;c2*8 ab1*8 eb2*8 bb1*8&gt;").sound("sawtooth").lpf(800)
+$: n("&lt;[0 2 4 4 5 4 2 4] [0 2 4 4 5 4 2 0]&gt;").scale("c4:minor").sound("square").gain(0.4).delay(0.5)</pre>
+  <h3>Défi 2</h3>
+  <p>Enlever <code>.room(3)</code> du kick et <code>.delay(0.7)</code> de la basse.</p>
+  <h3>Défi 3, un exemple</h3>
+  <pre class="code-block">setcpm(130/4)
+
+$: sound("bd*4")
+$: sound("- cp - cp")
+$: sound("[- hh]*4")
+$: note("&lt;c2*8 ab1*8 eb2*8 bb1*8&gt;").sound("sawtooth").lpf(600)
+$: n("&lt;[0 2 4 4 5 4 2 4] [0 2 4 4 5 4 2 0]&gt;").scale("c4:minor").sound("supersaw").lpf(3000).gain(0.4).room(0.3)
+$: n("[0 2 4 7]*4").scale("c5:minor").sound("square").gain(0.2).delay(0.4)</pre>
+  <h2>Pièges probables</h2>
+  <div class="defile"><table class="table">
+    <tr><th>Ce qui arrive</th><th>Quoi faire</th></tr>
+    <tr><td>Le curseur n'apparaît pas</td><td>Cliquer sur « Jouer » d'abord : il apparaît dans le code quand la musique joue.</td></tr>
+    <tr><td>Presque aucun son avec le filtre</td><td>Il est trop fermé. Essayer 1000.</td></tr>
+    <tr><td>Le son grésille</td><td>Trop de sons forts en même temps. Baisser quelques <code>.gain()</code>.</td></tr>
+    <tr><td>Adam met tous les effets partout</td><td>Bravo, il explore ! Ensuite, jouer à en enlever un à la fois.</td></tr>
+  </table></div>
+</main>
+</body>
+</html>

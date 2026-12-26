@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fiche papa — Séance 6</title>
+  <link rel="stylesheet" href="../commun/style.css">
+</head>
+<body>
+<div id="progress-bar"><a href="../index.html" class="back-btn">← Plan</a><strong>Fiche papa — contient les solutions</strong></div>
+<main>
+  <h1>Fiche papa — Séance 6, mon niveau</h1>
+  <div class="card">
+    <div class="label">L'idée en 30 secondes</div>
+    <p>Une chanson, c'est une histoire en 5 à 7 parties. On n'invente presque rien de nouveau aujourd'hui : on place les morceaux des séances 1 à 5 dans le bon ordre. Le plan sur papier fait la moitié du travail.</p>
+  </div>
+  <h2>Les mots à connaître</h2>
+  <div class="defile"><table class="table">
+    <tr><th>Mot</th><th>En clair</th><th>Parallèle avec le code</th></tr>
+    <tr><td>Structure</td><td>L'ordre des parties</td><td>Le programme principal qui appelle des fonctions</td></tr>
+    <tr><td>Intro / fin</td><td>Entrer et sortir en douceur</td><td>Initialiser, puis nettoyer</td></tr>
+    <tr><td>Pause (breakdown)</td><td>Un moment calme entre deux drops</td><td>Laisser refroidir avant de repartir</td></tr>
+    <tr><td>Variation</td><td>La même chose, avec un petit plus</td><td>Même fonction, un paramètre de plus</td></tr>
+    <tr><td>Synchronisation</td><td>Le niveau suit la musique</td><td>Un événement sur chaque partie</td></tr>
+  </table></div>
+  <div class="card">
+    <div class="label">Combien de temps dure un cycle ?</div>
+    <p>240 ÷ tempo. À 140, un cycle dure environ 1,7 seconde. Donc 36 cycles donnent environ 62 secondes. Le plan à l'écran fait le calcul.</p>
+  </div>
+  <h2>Déroulement, environ 45 min</h2>
+  <div class="defile"><table class="table">
+    <tr><th>Durée</th><th>Section</th><th>Quoi faire</th></tr>
+    <tr><td>4 min</td><td>Intro</td><td>Écouter la chanson au complet, sans parler. Suivre le plan du doigt.</td></tr>
+    <tr><td>4 min</td><td>1. La chanson et le niveau</td><td>Lancer Geometry Dash 1 minute et nommer les parties.</td></tr>
+    <tr><td>7 min</td><td>2. Le plan</td><td>Papier et crayons. Ne pas sauter cette étape !</td></tr>
+    <tr><td>4 min</td><td>Recette et Détective</td><td>Le plan de sa chanson préférée.</td></tr>
+    <tr><td>20 min</td><td>Ta chanson</td><td>Peut facilement déborder sur une 2<sup>e</sup> séance. C'est très bien.</td></tr>
+    <tr><td>6 min</td><td>Le spectacle</td><td>Inviter la famille.</td></tr>
+  </table></div>
+  <h2>Quoi écouter</h2>
+  <div class="card ">
+    <div class="label">Avec tes oreilles</div>
+    <ul>
+      <li><strong>Ennuyant ?</strong> Une partie dure trop longtemps. Passe de 8 à 4 cycles.</li>
+      <li><strong>Étourdissant ?</strong> Il manque une pause. Enlève des sons.</li>
+      <li><strong>La vraie question :</strong> « Est-ce que toi, tu l'aimes ? » C'est sa chanson.</li>
+    </ul>
+  </div>
+  <h2>Solutions</h2>
+  <h3>Échauffement</h3>
+  <pre class="code-block">const drop2 = stack(kick, clap, hihat, basse, melodie, arpege)
+
+// et dans le plan, le deuxième drop :
+  [8, drop2],</pre>
+  <h3>Le grand projet</h3>
+  <p>Aucune solution : tout ce qu'Adam aime est bon. S'il est bloqué, propose-lui d'<strong>enlever</strong> un son plutôt que d'en ajouter.</p>
+  <h2>Pièges probables</h2>
+  <div class="defile"><table class="table">
+    <tr><th>Ce qui arrive</th><th>Quoi faire</th></tr>
+    <tr><td>Il veut tout refaire à zéro</td><td>« Dupliquer » dans le studio, puis essayer sur la copie.</td></tr>
+    <tr><td>La chanson recommence après la fin</td><td>Normal, Strudel tourne en boucle. Faire « Stop » à la fin du spectacle.</td></tr>
+    <tr><td>Retravailler seulement le drop</td><td>Mettre <code>//</code> devant les autres lignes du plan. Les enlever après.</td></tr>
+    <tr><td>Garder un enregistrement</td><td>« Exporter » garde le code. Pour le son, enregistrer avec un téléphone suffit.</td></tr>
+  </table></div>
+</main>
+</body>
+</html>

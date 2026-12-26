@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Le studio d'Adam</title>
+  <link rel="stylesheet" href="commun/style.css">
+  <script src="https://unpkg.com/@strudel/repl@1.3.0"></script>
+  <script src="commun/strudel-kit.js"></script>
+  <style>
+    .studio { display: grid; grid-template-columns: 280px 1fr; gap: 20px; padding: 20px; align-items: start; }
+    .panneau { background: var(--surface); border-radius: 12px; padding: 16px; }
+    .panneau h2 { font-size: 1.2em; margin-bottom: 12px; }
+    #liste { list-style: none; display: flex; flex-direction: column; gap: 6px; margin: 14px 0; max-height: 55vh; overflow-y: auto; }
+    #liste button {
+      width: 100%; text-align: left; padding: 8px 12px; border-radius: 8px; cursor: pointer;
+      background: transparent; border: 1px solid transparent; color: var(--text); font-size: 16px;
+      overflow-wrap: anywhere;
+    }
+    #liste button:hover { border-color: var(--accent); }
+    #liste button[aria-current=true] { background: rgba(0,217,255,.25); border-color: var(--accent); font-weight: bold; }
+    #liste small { display: block; color: var(--muted); font-weight: normal; }
+    .groupe { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tete { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    #nom {
+      flex: 1; min-width: 200px; font: inherit; font-size: 1.4em; font-weight: bold; color: var(--text);
+      background: transparent; border: none; border-bottom: 2px solid var(--accent); padding: 4px;
+    }
+    #sauve { color: var(--success); font-size: 14px; }
+    #sauve.erreur { color: var(--error); }
+    #editeur .cm-content { min-height: 45vh; }
+    dialog {
+      margin: auto; background: var(--surface); color: var(--text); border: 2px solid var(--error);
+      border-radius: 12px; padding: 24px; max-width: 420px;
+    }
+    dialog::backdrop { background: rgba(0,0,0,.6); }
+    dialog p { margin-bottom: 18px; }
+    @media (max-width: 800px) {
+      .studio { grid-template-columns: 1fr; }
+      #zone { order: -1; }
+      #liste { max-height: 30vh; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="progress-bar">
+  <a href="index.html" class="back-btn">← Plan</a>
+  <strong>🎹 Le studio d'Adam</strong>
+</div>
+
+<div class="studio">
+  <aside class="panneau">
+    <h2>💾 Mes chansons</h2>
+    <button class="btn jouer" id="nouvelle" type="button">＋ Nouvelle chanson</button>
+    <ul id="liste"></ul>
+    <div class="groupe">
+      <button class="btn" id="importer" type="button" title="Ouvrir un fichier de chanson">📂 Importer</button>
+      <button class="btn" id="tout" type="button" title="Une copie de toutes les chansons dans un fichier">📦 Tout exporter</button>
+    </div>
+    <input type="file" id="fichier" accept=".txt,.js,.json" multiple hidden>
+  </aside>
+
+  <section id="zone">
+    <div class="tete">
+      <input id="nom" aria-label="Nom de la chanson" maxlength="60" autocomplete="off">
+      <span id="sauve" role="status"></span>
+    </div>
+    <div id="editeur"></div>
+    <div class="groupe">
+      <button class="btn" id="dupliquer" type="button">📑 Dupliquer</button>
+      <button class="btn" id="exporter" type="button">⬇ Exporter</button>
+      <button class="btn danger" id="supprimer" type="button">🗑 Supprimer</button>
+    </div>
+  </section>
+</div>
+
+<dialog id="confirmer">
+  <p id="question"></p>
+  <form method="dialog" class="groupe">
+    <button class="btn" value="non" autofocus>Non, je la garde</button>
+    <button class="btn danger" id="oui" value="oui">Oui, supprimer</button>
+  </form>
+</dialog>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const { chansons, stock, creerEditeur } = window.Kit;
+  const $ = id => document.getElementById(id);
+  const DEPART = 'setcpm(120/4)\n\n$: sound("bd*4")\n';
+
+  let actuelle = null;
+  let aSupprimer = null;
+
+  const ed = creerEditeur($('editeur'), {
+    surChangement: code => sauver({ code }),
+    surBonne: bonne => sauver({ bonne }),
+  });
+
+  // ── Sauvegarde automatique, à chaque changement ──
+  function sauver(plus) {
+    if (!actuelle) return;
+    actuelle = { ...actuelle, ...plus };
+    const ok = chansons.ecrire(actuelle);
+    $('sauve').className = ok ? '' : 'erreur';
+    $('sauve').textContent = ok ? '✓ Sauvegardé' : '⚠ Pas sauvegardé ! Utilise « Exporter ».';
+    afficherListe();
+  }
+
+  function afficherListe() {
+    $('liste').replaceChildren(...chansons.liste().map(c => {
+      const li = document.createElement('li');
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = c.nom || 'Sans nom';
+      b.setAttribute('aria-current', c.id === actuelle?.id);
+      const quand = document.createElement('small');
+      quand.textContent = new Date(c.modif).toLocaleString('fr-CA', { dateStyle: 'medium', timeStyle: 'short' });
+      b.append(quand);
+      b.addEventListener('click', () => { if (c.id !== actuelle?.id) ouvrir(c.id); });
+      li.append(b);
+      return li;
+    }));
+  }
+
+  function ouvrir(id) {
+    const c = chansons.lire(id);
+    if (!c) return ouvrirUne();
+    actuelle = null;               // rien ne se sauvegarde pendant le changement
+    ed?.charger(c.code, c.bonne);
+    actuelle = c;
+    $('nom').value = c.nom;
+    $('sauve').textContent = '';
+    stock.ecrire('ouverte', id);
+    afficherListe();
+  }
+
+  function ouvrirUne() {
+    const c = chansons.liste()[0] ?? chansons.creer('Ma première chanson', DEPART);
+    if (c) return ouvrir(c.id);
+    ed?.charger(DEPART);
+    $('sauve').className = 'erreur';
+    $('sauve').textContent = '⚠ La sauvegarde ne marche pas dans ce navigateur.';
+  }
+
+  function ajouter(nom, code) {
+    const c = chansons.creer(nom, code);
+    if (c) ouvrir(c.id);
+    else ed?.dire('⚠ Impossible de créer la chanson : le navigateur refuse de sauvegarder.', 'erreur');
+    return c;
+  }
+
+  // ── Fichiers ──
+  function telecharger(nom, texte, type) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([texte], { type }));
+    a.download = nom;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+  const nomDeFichier = nom => (nom.replace(/[\\/:*?"<>|]/g, '').trim() || 'chanson');
+
+  // La première ligne « // @title » est comprise par le site officiel.
+  const versFichier = c => `// @title ${c.nom}\n${c.code}`;
+  function depuisFichier(nomFichier, texte) {
+    const m = texte.match(/^\/\/ @title (.*)\r?\n/);
+    return m
+      ? { nom: m[1].trim(), code: texte.slice(m[0].length) }
+      : { nom: nomFichier.replace(/\.[^.]+$/, ''), code: texte };
+  }
+
+  async function importer(fichiers) {
+    let combien = 0;
+    const rates = [];
+    for (const f of fichiers) {
+      try {
+        const texte = await f.text();
+        const recues = f.name.endsWith('.json') ? JSON.parse(texte).chansons : [depuisFichier(f.name, texte)];
+        if (!Array.isArray(recues) || recues.some(c => typeof c?.code !== 'string')) throw new Error('format');
+        for (const c of recues) if (ajouter(String(c.nom || 'Sans nom'), c.code)) combien++;
+      } catch { rates.push(f.name); }
+    }
+    if (rates.length) ed?.dire(`⚠ Je n'ai pas pu lire : ${rates.join(', ')}`, 'erreur');
+    else if (combien) ed?.dire(combien === 1 ? '✅ Chanson importée' : `✅ ${combien} chansons importées`, 'ok');
+  }
+
+  // ── Boutons ──
+  $('nom').addEventListener('input', e => sauver({ nom: e.target.value }));
+  $('nom').addEventListener('blur', e => {
+    if (e.target.value.trim()) return;
+    e.target.value = 'Sans nom';
+    sauver({ nom: 'Sans nom' });
+  });
+  $('nouvelle').addEventListener('click', () => {
+    if (ajouter('Nouvelle chanson', DEPART)) { $('nom').focus(); $('nom').select(); }
+  });
+  $('dupliquer').addEventListener('click', () => { if (ed) ajouter($('nom').value, ed.code); });
+  $('exporter').addEventListener('click', () => {
+    if (!ed) return;
+    const c = { nom: $('nom').value, code: ed.code };
+    telecharger(nomDeFichier(c.nom) + '.txt', versFichier(c), 'text/plain');
+  });
+  $('tout').addEventListener('click', () => {
+    const jour = new Date().toLocaleDateString('fr-CA');
+    const donnees = { chansons: chansons.liste().map(({ nom, code }) => ({ nom, code })) };
+    telecharger(`chansons_adam_${jour}.json`, JSON.stringify(donnees, null, 2), 'application/json');
+  });
+  $('importer').addEventListener('click', () => $('fichier').click());
+  $('fichier').addEventListener('change', async e => {
+    await importer([...e.target.files]);
+    e.target.value = '';
+  });
+  $('supprimer').addEventListener('click', () => {
+    if (!actuelle) return;
+    aSupprimer = actuelle.id;
+    $('question').textContent = `Supprimer « ${actuelle.nom} » pour toujours ?`;
+    $('confirmer').showModal();
+  });
+  $('oui').addEventListener('click', () => {
+    if (!aSupprimer) return;
+    chansons.supprimer(aSupprimer);
+    aSupprimer = null;
+    actuelle = null;
+    ouvrirUne();
+  });
+
+  // ── Un autre onglet a changé les chansons ──
+  window.addEventListener('storage', e => {
+    if (e.key && !e.key.startsWith(chansons.PREFIXE)) return;
+    if (actuelle) {
+      const ailleurs = chansons.lire(actuelle.id);
+      if (!ailleurs) { actuelle = null; return ouvrirUne(); }
+      if (ailleurs.code !== actuelle.code) return ouvrir(ailleurs.id);
+      actuelle = ailleurs;
+      if (document.activeElement !== $('nom')) $('nom').value = ailleurs.nom;
+    }
+    afficherListe();
+  });
+
+  const derniere = stock.lire('ouverte');
+  if (derniere && chansons.lire(derniere)) ouvrir(derniere); else ouvrirUne();
+});
+</script>
+</body>
+</html>
